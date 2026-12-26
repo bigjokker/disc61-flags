@@ -1,0 +1,370 @@
+{
+ "children": [
+  {
+   "name": "places",
+   "args": [
+    "replay/replay_places.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "P1_rulings_13_equal_entrywise": true,
+    "P2_rulings_19_equal_entrywise": true,
+    "P2_rulings_41_equal_entrywise": true,
+    "P2_rulings_47_equal_entrywise": true,
+    "P3_tau3_two_constructions": true,
+    "P3_tau5_two_constructions": true,
+    "P4_13_distinct_rowsums_iota_conjugate": true,
+    "P4_19_distinct_rowsums_iota_conjugate": true,
+    "P4_41_distinct_rowsums_iota_conjugate": true,
+    "P4_47_distinct_rowsums_iota_conjugate": true
+   }
+  },
+  {
+   "name": "flag_line",
+   "args": [
+    "replay/replay_flag_line.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "C2_line_over_Q_15a1": true,
+    "C3_values_fixed_by_15a1": true,
+    "C4_not_orthogonal_to_vertex_pullbacks": true,
+    "E1_30a_table": true,
+    "E1_disc_supports": true,
+    "E2_line_over_Q_30a1": true,
+    "E3_values_fixed_by_30a1": true,
+    "E4_orthogonal_to_vertex_pullbacks": true,
+    "E5_archived_vector_spans_E0": true
+   }
+  },
+  {
+   "name": "intertwiner",
+   "args": [
+    "replay/replay_intertwiner.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "D_ranks_38_38": true,
+    "L_is_joint_kernel_13_19_41": true,
+    "L_rulings_13_19_41_47_equal_2_m4_m6_0": true,
+    "L_values_B7_2_B11_m22_T61_m10_tau3_m1_tau5_m1": true,
+    "PLACE13_equals_LFable_TP_TPprime": true,
+    "all_ops_commute_pairwise": true,
+    "all_ops_commute_with_swap": true,
+    "all_ops_weighted_selfadjoint": true,
+    "dims_39_38": true,
+    "image_D_odd_to_even_orthogonal_to_L": true,
+    "joint_kernels_11_10__2_1__1_0": true,
+    "kernel_L_one_dimensional": true,
+    "plus_ops_commute_with_iota_anti_ops_anticommute": true,
+    "plus_ops_intertwined_by_D_even_to_odd": true,
+    "plus_ops_intertwined_by_D_odd_to_even": true,
+    "row_sums_p_plus_1_for_each_ruling": true,
+    "swap_iota_involutions": true
+   }
+  },
+  {
+   "name": "old_three",
+   "args": [
+    "replay/replay_old_three.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_hold",
+   "verdict": true,
+   "checks": {
+    "R1_row_sums_2": true,
+    "R1_tau3_A_eq_B": true,
+    "R2_B11": true,
+    "R2_B13": true,
+    "R2_B7": true,
+    "R2_Swap": true,
+    "R2_T61": true,
+    "R2_TP13": true,
+    "R2_TP19": true,
+    "R2_TPp13": true,
+    "R2_TPp19": true,
+    "R2_iota": true,
+    "R2_tau5": true,
+    "R3_AsA": true,
+    "R3_AsB": true,
+    "R3_BsB": true,
+    "R4_system_-6_-10_6": true,
+    "R4_system_-6_5_1": true,
+    "R4_system_2_-10_-2": true,
+    "R5_kernel_constants": true,
+    "R5_line30a": true,
+    "R5_old15a": true,
+    "R6_balance_level15": true,
+    "R6_permutations_preserve_weights": true
+   }
+  },
+  {
+   "name": "control_wrong_weight",
+   "args": [
+    "replay/replay_intertwiner.py",
+    "--control",
+    "wrong-weight"
+   ],
+   "exit": 1,
+   "verdict_key": "all_pass",
+   "verdict": false,
+   "checks": {
+    "D_ranks_38_38": true,
+    "L_is_joint_kernel_13_19_41": true,
+    "L_rulings_13_19_41_47_equal_2_m4_m6_0": true,
+    "L_values_B7_2_B11_m22_T61_m10_tau3_m1_tau5_m1": true,
+    "PLACE13_equals_LFable_TP_TPprime": true,
+    "all_ops_commute_pairwise": true,
+    "all_ops_commute_with_swap": true,
+    "all_ops_weighted_selfadjoint": false,
+    "dims_39_38": true,
+    "image_D_odd_to_even_orthogonal_to_L": true,
+    "joint_kernels_11_10__2_1__1_0": true,
+    "kernel_L_one_dimensional": true,
+    "plus_ops_commute_with_iota_anti_ops_anticommute": true,
+    "plus_ops_intertwined_by_D_even_to_odd": true,
+    "plus_ops_intertwined_by_D_odd_to_even": true,
+    "row_sums_p_plus_1_for_each_ruling": true,
+    "swap_iota_involutions": true
+   }
+  },
+  {
+   "name": "control_basis_change",
+   "args": [
+    "replay/replay_intertwiner.py",
+    "--control",
+    "basis-change"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "D_ranks_38_38": true,
+    "L_is_joint_kernel_13_19_41": true,
+    "L_rulings_13_19_41_47_equal_2_m4_m6_0": true,
+    "L_values_B7_2_B11_m22_T61_m10_tau3_m1_tau5_m1": true,
+    "PLACE13_equals_LFable_TP_TPprime": true,
+    "all_ops_commute_pairwise": true,
+    "all_ops_commute_with_swap": true,
+    "all_ops_weighted_selfadjoint": true,
+    "dims_39_38": true,
+    "image_D_odd_to_even_orthogonal_to_L": true,
+    "joint_kernels_11_10__2_1__1_0": true,
+    "kernel_L_one_dimensional": true,
+    "plus_ops_commute_with_iota_anti_ops_anticommute": true,
+    "plus_ops_intertwined_by_D_even_to_odd": true,
+    "plus_ops_intertwined_by_D_odd_to_even": true,
+    "row_sums_p_plus_1_for_each_ruling": true,
+    "swap_iota_involutions": true
+   }
+  },
+  {
+   "name": "old_factors",
+   "args": [
+    "replay/controls/ctlA.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_hold",
+   "verdict": true,
+   "checks": {
+    "C1_crossed_labels_fail": true,
+    "C1_intertwine_all_stored_good_operators": true,
+    "C1_row_sums_two": true,
+    "C1_tau3_exchanges_copies": true,
+    "C2_41_rulings_commute": true,
+    "C2_Phi2_intertwines_both_maps": true,
+    "C2_label_free_Phi2_identity": true,
+    "C3_rulings_self_adjoint_weighted": true,
+    "C4_reversed_transport_squares_survive_labels_cross": true,
+    "C5_twisted_transports_fail_Phi2_and_B7": true,
+    "C6_A_commutes_with_swap_and_iota": true,
+    "C6_quotient_and_complement_preserved": true,
+    "C7_conductor5_new_is_3_plus_3": true,
+    "C7_each_triple_one_line_per_orientation": true,
+    "C7_lines_agree_with_LFable_vectors_up_to_scalar": true,
+    "C8_30a_line_Phi_zero_and_3_new": true,
+    "C8_c_equals_simultaneous_eigenvalue_gap": true,
+    "C8_planes_and_TheoremD_13_19_41": true,
+    "C8_same_square_both_orientations": true,
+    "ids_match_maps": true,
+    "weights_match_maps": true
+   }
+  },
+  {
+   "name": "quartic",
+   "args": [
+    "replay/controls/ctlB.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_hold",
+   "verdict": true,
+   "checks": {
+    "B_N1_rational_constant_class": true,
+    "B_Q4_Phi13_sq_equals_s_sq_on_restricted_operator": true,
+    "B_Q4_c13_equals_Astra_and_claimed_root": true,
+    "B_Q4_c_not_rational": true,
+    "B_Q4_commutant_FxF_rulings_integral": true,
+    "B_Q4_eigenlines_pm_s": true,
+    "B_Q4_ratio_in_F_same_both_orientations": true,
+    "B_Q4_roots_19_41_match_Astra": true,
+    "B_Q4_s_and_c_algebraic_integers": true,
+    "B_Q4_single_copy_and_cyclic": true,
+    "B_Z1_rational_constant_class": true,
+    "B_Z2_zero_case": true
+   }
+  },
+  {
+   "name": "zero_and_falsifier",
+   "args": [
+    "replay/controls/ctlC.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_hold",
+   "verdict": true,
+   "checks": {
+    "C1_discriminant": true,
+    "C1_irreducible_totally_real": true,
+    "C2_split_primes": true,
+    "C3_crossed_one_orientation_falsified": true
+   }
+  },
+  {
+   "name": "records",
+   "args": [
+    "replay/replay_records.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "K1_flag_coordinates_shared": true,
+    "K2_conductor5_coordinates_shared": true,
+    "K3_vertex_grams": true,
+    "K4_second_construction_counts": true,
+    "K5_record_read": true
+   }
+  },
+  {
+   "name": "line",
+   "args": [
+    "replay/replay_line.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "B1_archived_vector_extends": true,
+    "B2_eigenvector_B7_2_B11_m22": true,
+    "B3_in_N_plus": true,
+    "B4_joint_eigenspace_is_a_line": true,
+    "B5_in_kernel_of_Delta": true
+   }
+  },
+  {
+   "name": "kernel",
+   "args": [
+    "replay/replay_kernel.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "K0_inputs": true,
+    "K1_dim_K_equals_128": true,
+    "K2_no_iota_odd_vector_in_K": true,
+    "K3_iota_fixes_128_flags": true,
+    "K4_K_cap_N_is_the_line_L": true,
+    "K5_Phi47_kills_K": true
+   }
+  },
+  {
+   "name": "old_single",
+   "args": [
+    "replay/replay_old_single.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "A0_prerequisites": true,
+    "A10_tau_signs": true,
+    "A1_level5_new_3_3_lines": true,
+    "A2_level5_c13_c19": true,
+    "A3_thm95_square_witnesses": true,
+    "A4_level5_TP13_trace_det": true,
+    "A5_level15_planes_dim2": true,
+    "A6_level15_c13_c19_c41": true,
+    "A7_zero_cases": true,
+    "A8_prop92_4": true,
+    "A9_prop92_5": true,
+    "B1_factor_claims_certified": true,
+    "B2_factor_dimensions": true,
+    "B3_fitted_classes": true,
+    "B4_examples": true,
+    "B5_commutation_S2": true,
+    "B6_tau3_simple_spectrum": true,
+    "B7_charpoly_10J_tau3": true,
+    "C0_fitted_frozen": true,
+    "C1_heldout47_doubled": true,
+    "C2_heldout47_classes": true,
+    "D1_flag_mass": true
+   }
+  },
+  {
+   "name": "genus_mass",
+   "args": [
+    "replay/replay_genus_mass.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "G1_genus_X0": true,
+    "G2_X0_30_printed": true,
+    "G3_newforms_30": true,
+    "M1_zeta_K": true,
+    "M2_eichler_mass": true,
+    "M3_flag_mass": true
+   }
+  },
+  {
+   "name": "kernel_second",
+   "args": [
+    "replay/replay_kernel_lf.py"
+   ],
+   "exit": 0,
+   "verdict_key": "all_pass",
+   "verdict": true,
+   "checks": {
+    "I0_inputs": true,
+    "I1_involutions_counts": true,
+    "I2_two_implementations_equal": true,
+    "I3_identities": true,
+    "K1_block_dims": true,
+    "K2_iota_odd_blocks_injective": true,
+    "K3_iota_even_kernels_84_44": true,
+    "K4_independent_128": true,
+    "K5_iota_plus_swap_signs": true,
+    "K6_Phi47_kills_K": true,
+    "K7_B7_B11_T61_preserve_K": true,
+    "K8_K_cap_N_is_L": true,
+    "K9_images": true,
+    "N1_plane_moved_inside_iota_orbit": true,
+    "N2_orientation_error_at_13_detected": true,
+    "N3_wrong_involution_detected": true,
+    "N4_wrong_count_detected": true,
+    "N5_misdirected_plane_changes_dim": true,
+    "N6_chiral_class_read_as_achiral": true,
+    "N7_two_primes_not_enough": true,
+    "P3_label_flip_at_13_keeps_K": true,
+    "S1_K_is_not_the_fixed_point_span": true
+   }
+  }
+ ]
+}

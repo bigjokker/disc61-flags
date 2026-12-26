@@ -1,0 +1,101 @@
+\section{The finite intertwiner}\label{sec:theoremA}
+
+All statements in this section are exact statements about the matrices of Section~\ref{sec:operators}. Write
+$N=N^+\oplus N^-$ as in Proposition~\ref{prop:dims}.
+
+\begin{lemma}[joint kernels]\label{lem:joint-kernels}
+On $(N^+,N^-)$ the joint kernels have dimensions
+\begin{gather*}
+\ker\Phi(13):\ (11,10),\qquad \ker\Phi(13)\cap\ker\Phi(19):\ (2,1),\\
+\ker\Phi(13)\cap\ker\Phi(19)\cap\ker\Phi(41):\ (1,0).
+\end{gather*}
+\end{lemma}
+\begin{proof}
+Exact rational computation on bases of $N^\pm$ (replay \texttt{replay\_intertwiner.py}, check
+\texttt{joint\_kernels\_11\_10\_\_2\_1\_\_1\_0}). \claim{C04}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\emph{(1) Ranks.} Each $\Phi(p)$ preserves $N$ and anticommutes with $\iota$ (Lemma~\ref{lem:identities}), so $\Delta$
+maps $N^\pm$ to $N^\mp$ and $\rank\Delta=\rank\Delta_++\rank\Delta_-\le38+38$. In the integral coordinates of
+Section~\ref{sec:quotient}, $\Delta$ is an integer $77\times77$ matrix, and its $76\times76$ minor omitting the row and
+column of the second non-tree edge (flag $72$) is $\equiv6\pmod{13}$, hence nonzero. So $\rank\Delta\ge76$ over $\Q$,
+$\rank\Delta_+=\rank\Delta_-=38$, $\Delta_-$ is injective and $L=\ker\Delta_+$ is one-dimensional; it is defined over $\Q$
+because $\Delta$ is rational. The exact ranks are also computed directly on rational bases of $N^\pm$ (check
+\texttt{D\_ranks\_38\_38}). \claim{C05}
+
+\emph{(2) Orthogonality.} Each $\Phi(p)$ is $w$-self-adjoint and $N^+\perp N^-$ (as $\iota$ preserves the weights), so
+$\Delta_+=(\Delta_-)^*$ for the restricted inner products. Hence
+$\operatorname{im}\Delta_-=(\ker\Delta_-^{*})^{\perp}=(\ker\Delta_+)^{\perp}=L^\perp$ inside $N^+$. The orthogonality
+$\operatorname{im}\Delta_-\perp L$ is also checked exactly (check \texttt{image\_D\_odd\_to\_even\_orthogonal\_to\_L}).
+\claim{C06}
+
+\emph{(3) Intertwining.} If $T$ preserves $N$ and commutes with $\iota$ and $\Delta$, then $T\Delta_-=\Delta_-T$ on $N^-$
+and $T\Delta_+=\Delta_+T$ on $N^+$. So $T$ preserves $L=\ker\Delta_+$ and $\operatorname{im}\Delta_-$, and on
+$N^+=\operatorname{im}\Delta_-\oplus L$ it acts as stated. For $T=B_7,B_{11},T_{61},\tau_3,\tau_5,R_{13},R_{19},R_{41},R_{47}$
+the hypotheses are matrix identities (Lemma~\ref{lem:identities}; checks \texttt{plus\_ops\_intertwined\_by\_D\_even\_to\_odd}
+and \texttt{\ldots odd\_to\_even}). \claim{C07}
+
+\emph{(4)} If $x\in L$ then $\Phi(q)x\in N^-$ and $\Delta\Phi(q)x=\Phi(q)\Delta_+x=0$, so $\Phi(q)x\in\ker\Delta_-=0$. For
+$q=47$ the hypotheses are matrix identities (Lemma~\ref{lem:identities}). \claim{C08}
+
+\emph{(5) Values.} Computed on a rational generator of $L$ (checks \texttt{L\_values\_\ldots} and \texttt{L\_rulings\_\ldots}).
+They are also read off without a generator: if $T$ preserves $N$ and commutes with $\iota$ and $\Delta$, part (3) gives
+\[
+\tr(\iota T\mid N)=\tr(T\mid N^+)-\tr(T\mid N^-)=\tr(T\mid L),
+\]
+and for a split prime $p$, $\tr(\iota\Phi(p)\mid N)=0$ because $\iota\Phi(p)$ exchanges $N^+$ and $N^-$; so
+$\tr(\iota T(P)\mid N)=\tr(\iota T(P')\mid N)=\tfrac12\tr(\iota R_p\mid N)$, which is the common value of both rulings on
+$L$ by part~(4) (for $p=13,19,41$ it is part~(4) applied with $q=p$, since $\Phi(p)$ commutes with $\Delta$). The quick
+check computes these traces in the integral coordinates. \claim{C09}
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{>{\raggedright}p{4.6cm}>{\raggedright}p{4.4cm}p{4.8cm}}
+\toprule
+Quantity & Value & Check\\
+\midrule
+$\dim N^+,\ \dim N^-$ & $39,\ 38$ (from $98-59$ and $54-16$) & \texttt{dims\_39\_38}; quick check\\
+joint kernels at $13$; $13,19$; $13,19,41$ & $(11,10),(2,1),(1,0)$ & \texttt{joint\_kernels\_\ldots}\\
+$\rank\Delta_+,\ \rank\Delta_-$ & $38,\ 38$ & \texttt{D\_ranks\_38\_38}; minor $\equiv6\bmod13$\\
+$\dim\ker\Delta_+$ & $1$ & \texttt{kernel\_L\_}\allowbreak\texttt{one\_dimensional}\\
+$\operatorname{im}\Delta_-\perp L$ & yes & \texttt{image\_D\_odd\_to\_even\_}\allowbreak\texttt{orthogonal\_to\_L}\\
+intertwining by $\Delta$ & $B_7,B_{11},T_{61},\tau_3,\tau_5$, $R_{13},R_{19},R_{41},R_{47}$ & \texttt{plus\_ops\_intertwined\_\ldots}\\
+both rulings on $L$ at $13,19,41,47$ & $2/2,\ -4/-4,\ -6/-6,\ 0/0$ & \texttt{L\_rulings\_\ldots}; traces\\
+$B_7,B_{11},T_{61},\tau_3,\tau_5$ on $L$ & $2,-22,-10,-1,-1$ & \texttt{L\_values\_\ldots}; traces\\
+\bottomrule
+\end{tabular}
+\caption{Quantities in the proof of Theorem~\ref{thm:A}. Controls (Section~\ref{sec:repro}): doubling one flag weight makes
+exactly the weighted self-adjointness check fail; an invertible rational change of basis inside $N^+$ and $N^-$ passes
+every check.}\label{tab:intertwiner}
+\end{table}
+
+\begin{remark}[what the finite computation does not give]\label{rem:finite-scope}
+Part (4) shows only that the two rulings at $q$ agree on $L$; it does not determine their common value, which part (5)
+measures. For an operator that was not computed (a further prime) the commutation hypotheses of (3) and (4) are not a
+consequence of the computation. For the lattice operators they hold without automorphic input: correspondences local at
+different primes commute (the argument of Proposition~\ref{prop:maps}(3): the modifications at two primes are independent,
+marks at $2$ and orientations are carried unchanged, and the ruling label at a prime is unchanged by operations at
+another prime, Remark~\ref{rem:intrinsic}). So both rulings agree on $L$ at every good split prime; their common value
+is measured only at $13,19,41,47$.
+\end{remark}
+
+\begin{remark}[the uncalibrated labels]\label{rem:labels}
+Changing the label at $19$, $41$ or $47$ exchanges $T(P)$ and $T(P')$ and changes the sign of $\Phi(p)$ only; $\Phi(p)^2$,
+$R_p$ and $B_p=T(P)T(P')$ do not change. All eight sign patterns $\Phi(13)\pm3\Phi(19)\pm9\Phi(41)$ (and the same with $47$
+in place of $41$) have ranks $38/38$ with the same line $L$, so no conclusion of Theorem~\ref{thm:A} depends on the
+labels. A relabelling must be made consistently in every file that carries the ruling labels of that prime; otherwise
+the comparisons with the conductor-$5$ level in Section~\ref{sec:old} fail. \claim{C12b}
+\end{remark}
+
+\begin{remark}[other maps]
+The minor of $\Phi(41)+\Phi(47)$ in the same coordinates is $7\bmod13$, so this shorter combination also has ranks $38/38$
+and, commuting with $\Delta$, the same kernel $L$. By contrast $\Phi(41)-\Phi(47)$ has exact rational ranks $37/37$: a
+vanishing minor modulo a prime would not have shown this, and the choice of signs matters.
+\end{remark}
+
+\paragraph{Resolving the remaining multiplicities.}
+With $J=B_7+83B_{11}+83^2T_{61}$, the operator $10J+\tau_3$ has squarefree characteristic polynomial of degree $38$ on
+$N^-$ (check \texttt{B7} of \texttt{replay/\allowbreak replay\_old\_single.py}), so it separates all $38$ dimensions at this level. The doubled eigenvalues of $J$ (three systems, each of
+multiplicity two in each orientation) are explained by the old-level maps of Section~\ref{sec:old}; $\tau_3$ splits each
+of them into two lines of opposite sign. \claim{C11}

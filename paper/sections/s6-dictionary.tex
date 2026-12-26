@@ -1,0 +1,61 @@
+\section{Interpretation I: the class--double-coset dictionary}\label{sec:dictionary}
+
+The remaining interpretation rests on a dictionary between proper classes and double cosets of the quaternion algebra
+$B=D\otimes_\Q K$. None of Sections~\ref{sec:data}--\ref{sec:construction} uses it. Let $\rho(t,b)x=t^{-1}bxb^*$ for
+$t\in\Q^\times$, $b\in B^\times$; it induces $G=\GSO(V)\cong(\Q^\times\times B^\times)/K^\times$ (Roberts' exact sequence,
+Appendix~\ref{app:dictionary}, A.1), and $\sigma|_V$ is an improper isometry.
+
+\begin{theorem}[class--double-coset dictionary at the flag level]\label{thm:dictionary}
+Let $\tilde U_{\mathrm{flag}}=\hat K^\times\hat R^\times\langle w_3,w_5\rangle\subset\hat B^\times$, with $w_3=(\varpi,\varpi)$ at $3$,
+$w_5=(j,j)$ at $5$ and component $K_2^\times I$ at $2$, where $I=\{g\in GL_2(\mathfrak o_2): g_{12}\in2\mathfrak o_2\}$ in the coordinate
+$c=JbJ^{-1}$ of Appendix~\ref{app:dictionary}, A.2. Then:
+\begin{enumerate}
+\item the flags form one $SO(V)(\hat\Q)$-orbit, and $\hat b\mapsto$ the proper class of $\rho(\hat t,\hat b)(\hat L_v,c_0)$
+(for a suitable $\hat t$) is a bijection $B^\times\backslash\hat B^\times/\tilde U_{\mathrm{flag}}\to\{$proper flag classes$\}$;
+\item $\mathrm{Stab}_{SO}(x)/\{\pm1\}\cong\Gamma_x=(B^\times\cap\hat b\tilde U_{\mathrm{flag}}\hat b^{-1})/K^\times$, so
+$w(x)=1/(2|\Gamma_x|)$, and functions on proper flag classes are the automorphic forms on $B^\times(\A_K)$ of trivial
+weight at both real places and trivial central character fixed by $\tilde U_{\mathrm{flag}}$;
+\item $\sigma$ fixes the base flag and $\tilde U_{\mathrm{flag}}$, and orientation reversal $\iota$ corresponds to
+$\hat b\mapsto\sigma(\hat b)$, that is, to $A\varphi=\varphi\circ\sigma$ on automorphic forms;
+\item each lattice correspondence ``relative position $g$'' is the double-coset operator of $\tilde U\beta\tilde U$ with
+$\rho(1,\beta)\equiv g$; at an inert $p$ the neighbour operator $B_p$ is $T_{(p)}$, of degree $p^2+1$; at a split $p\nmid15$
+the two rulings are $T_P$ and $T_{P'}$, of degree $p+1$, with $B_p=T_PT_{P'}$; at $61$ the operator of the $62$ sublattices is
+$T_{(\sqrt{61})}$; the partial duals $\tau_3,\tau_5$ are the classes of $(\varpi,1)$ and $(j,1)$; each neighbour is counted
+once and there is no character twist; $\Swap$ is the operator of $h=\left(\begin{smallmatrix}0&2\\1&0\end{smallmatrix}\right)$;
+\item consequently the operators at good primes commute, and $T_\beta$, $T_{\beta^{-1}}$ are adjoint for $w$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof and imports]
+Appendix~\ref{app:dictionary} (Theorem~\ref{thm:A-flags}) gives the proof. It imports Roberts' exact sequence
+(Proposition~2.7), the Hasse norm theorem with one excepted place ($61$ is the only ramified prime), Hasse--Schilling ($B$ is
+ramified at both real places) and positivity of rational multipliers; base change, Jacquet--Langlands and multiplicity
+one are not used. Class number one and narrow class number one of $K$ enter only the ideal-class descriptions. The
+checks of Appendix~\ref{app:dictionary}, A.7 (the count $320$, the mass $440/3$ and the $128$ classes fixed by $\iota$) are
+consistent with the data. \claim{C13}
+\end{proof}
+
+\begin{remark}[other levels]\label{rem:levels}
+The same argument, with the compact at $2$ replaced by $K_2^\times GL_2(\mathfrak o_2)$, $K_2^\times(I\sqcup Ih)$ and
+$K_2^\times(I^+\sqcup I^+h)$ ($I^+=\{g\in I: g_{11}\equiv g_{22}\equiv1\bmod2\}$), gives the dictionary at the vertex, edge
+and odd levels (Appendix~\ref{app:dictionary}, A.8, which lists the objects, the base points and the changes). At the
+odd level the base point $z_0=1$ is the one fixed by $\sigma$, and the orientation statement needs it. These levels
+enter only Corollaries~\ref{cor:signs} and~\ref{cor:flag-kernel}.
+\end{remark}
+
+\begin{remark}[conventions that do not matter, and one that does]\label{rem:conventions}
+(a) \emph{Inversion.} Writing classes as $\tilde U\backslash\hat B^\times/B^\times$ or reading a relative position $g$ as
+$g^{-1}$ replaces each double-coset operator $T_\beta$ by $T_{\beta^{-1}}$, its adjoint for the weights $w$. Every operator
+used here is $w$-self-adjoint (Lemma~\ref{lem:identities}), so no statement changes.
+(b) \emph{Handedness at $3$ and $5$.} $(1,\varpi)=(\varpi,1)(\varpi,\varpi)(1/3,1)$ and the last two factors lie in $\tilde U$,
+so right translation by $(\varpi,1)$ and by $(1,\varpi)$ coincide on the double cosets; likewise $(j,1)$ and $(1,j)$.
+Hence $\tau_3,\tau_5$ do not depend on which factor is written first, and they commute with $\iota$.
+(c) \emph{Handedness at a good split prime.} Exchanging the two factors of $B_p^\times$ (equivalently replacing $s$ by $-s$, or
+the orientation by its opposite) exchanges $T(P)$ and $T(P')$ and changes the sign of $\Phi(p)$. This is the only convention
+that changes a matrix; Remark~\ref{rem:labels} shows that Theorem~\ref{thm:A} does not depend on it.
+(d) \emph{Centre.} $K^\times$ and $\hat K^\times$ act trivially; in particular $(3,1),(5,1),2\in\hat K^\times\subset\tilde U$ give
+$\tau_3^2=\tau_5^2=\Swap^2=1$.
+(e) \emph{Local signs at $3$ and $5$.} On a line of $\BC(f)$, $\tau_3$ acts by the Atkin--Lehner sign $-a_3(f)$ of $GL_2$, but
+$\tau_5$ acts by $+a_5(f)$: the uniformizer $j$ of $D_5$ acts on $JL(\St\otimes\mu)=\mu\circ\nrd$ by $\mu(5)=a_5$. Reversing
+only this convention predicts $\tau_5=+1$ on $\BC(30a)$; the measured value is $-1$ (and $+1$ on $\BC(15a)$, where $a_5=+1$).
+\end{remark}

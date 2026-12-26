@@ -1,0 +1,177 @@
+\section{\texorpdfstring{The old part at $3$: two maps and the doubled planes}{The old part at 3: two maps and the doubled planes}}\label{sec:old}
+
+The maps of this section were constructed twice, independently, and are rebuilt from the Gram matrices by the
+programs of \texttt{regen/} (Section~\ref{sec:construction}). \claim{C19} \claim{C20}
+
+\subsection{\texorpdfstring{Conductor $5$ and the local picture at $3$}{Conductor 5 and the local picture at 3}}
+The conductor-$5$ flags are the analogous objects for the maximal order at $3$: $13$ vertex classes ($14$ proper classes) of determinant
+$1{,}525$ and $46$ proper flag classes. Their new endpoint-odd quotient is $3+3$-dimensional, with three distinct joint
+eigenvalue triples $t=(B_7,B_{11},T_{61})$:
+\[
+(-6,-10,6),\qquad(-6,5,1),\qquad(2,-10,-2),
+\]
+each a line in each orientation. (They match the Hilbert newforms $2.2.61.1$-$100.1$-a, -d, -c of the LMFDB~\cite{LMFDB}. These are not base
+changes from $\Q$: each system is a pair $\{\Pi,\Pi^\sigma\}$ with $\Pi\ne\Pi^\sigma$, one line in each orientation, and
+$T(P_{13})$ has distinct eigenvalues on the first two planes while $c_{19}=64\ne0$ on the third. The names are a reference,
+never an input.)
+
+The prime $3$ splits in $K$ and $V_3\cong M_2(\Q_3)$ with $(g,h)\cdot x=gxh^{-1}$. The conductor-$15$ lattice $M$ has local
+compact $(I\times I)\langle(w,w)\rangle$ with $w=\left(\begin{smallmatrix}0&1\\3&0\end{smallmatrix}\right)$; it has two
+unimodular overlattices of index $3$, the two isotropic lines of $(M^\#/M)_3\cong\mathbb F_3^2$, exchanged by $(w,w)$.
+A proper automorphism of $M$ exchanges them in $16$ of the $60$ classes (\texttt{regen/\allowbreak exchange3.py}; in
+class $0$ the automorphism $\operatorname{diag}(-1,1,1,-1)$ maps $x_1=(2,2,1,1)$ to $x_2=(1,2,1,2)$ modulo $3$); so a single overlattice is not a function of the
+flag class, and only the sums below are maps of classes.
+
+\begin{definition}
+For a function $f$ on conductor-$5$ flags put
+\[
+(\alpha f)(M)=f(L_1)+f(L_2),\qquad (\beta f)(M)=f(K_1)+f(K_2),
+\]
+where $L_1,L_2\supset M$ are the two index-$3$ overlattices (form $q$) and $K_1,K_2\subset M$ the two index-$3$
+sublattices with the form divided by $3$. Marks are carried by the identity of $V_2$ and orientation by $s\cdot\det T$.
+\end{definition}
+
+\begin{proposition}[the maps]\label{prop:maps}
+(1) $\beta=\tau_3\alpha$, as $320\times46$ matrices and lattice by lattice.
+(2) For the weights $w=1/|\mathrm{Stab}|$ at both levels,
+$\alpha^*\alpha=\beta^*\beta=16+B_3$ and $\alpha^*\beta=\beta^*\alpha=4(T_{P_3}+T_{P_3'})$, with $B_3=T_{P_3}T_{P_3'}$.
+(3) For every good operator $X$ at a prime $\ell\ne3$ (neighbours, each labelled ruling separately, $T_{61}$, $\Swap$,
+$\iota$, $\tau_5$): $X\alpha=\alpha X$ and $X\beta=\beta X$.
+(4) $\alpha$ and $\beta$ map old (vertex differences) to old and the new complement to the new complement, and $\alpha^*$
+maps old to old. Modulo old, $\alpha\oplus\beta$ has rank $6+6$ on the conductor-$5$ new quotient. Its image is the
+$3$-old part of $N$; its weighted complement $\ker\alpha^*\cap\ker\beta^*$ in $N$ has dimension $33+32$.
+(5) On all $46+46$ functions, the kernel of $(f,g)\mapsto\alpha f+\beta g$ is spanned by the constants $(1,-1)$.
+\end{proposition}
+
+\begin{proof}
+(1) The overlattices of the partial dual $\tau_3(M)$ are the sublattices $K$ of $M$.
+(2) The $16$ lattices $M\subset L$ correspond to the isotropic points $y$ of $L/3L$; the other overlattice of $M$ is the
+$3$-neighbour of $L$ along $y$, which gives $16+B_3$; the two $K\subset M$ are the ruling sublattices for the two planes
+through $y$, one per family, and each plane has $4$ points, which gives $4R_3$.
+(3) Write $X[\ell\mapsto Y_\ell]$ for the lattice with completion $Y_\ell$ at $\ell$ and $X_q$ elsewhere. A good operator
+at $\ell\ne3$ is an $\ell$-local correspondence $T(X)=\{X[\ell\mapsto N_\ell]\}$ in a prescribed relative position, possibly
+with the form scaled by a power of $\ell$, which is a unit at $3$. The map $(L,N)\mapsto(M[\ell\mapsto N_\ell],N)$ is a
+bijection from pairs with $L\in\alpha(M)$, $N\in T(L)$ to pairs with $N'\in T(M)$, $L'\in\alpha(N')$, with inverse
+$(N',L')\mapsto(M[3\mapsto L'_3],L')$. Marks and orientations are carried by the same rules on both sides, and the ruling
+label $\lambda$ is read from data that $\alpha$ does not change, so each ruling commutes separately. The same holds for
+$\beta$, or use $\beta=\tau_3\alpha$. Representative independence turns the correspondence identity into the matrix
+identity.
+(4) The inclusions follow from (3) applied to the $2$-local endpoint maps. For each orientation $\varepsilon$ the six
+vectors $\alpha f_t^\varepsilon,\beta f_t^\varepsilon$ lie in $N^\varepsilon$ and are linearly independent
+(Proposition~\ref{prop:doubled}; the three triples are distinct), so modulo old $\alpha\oplus\beta$ has rank $6$ on the
+new quotient of each orientation. For $v\in N^\varepsilon$ and $g$ old at conductor $5$,
+$\langle\alpha^*v,g\rangle=\langle v,\alpha g\rangle=0$ because $\alpha g$ is old; so $\alpha^*,\beta^*$ map $N^\varepsilon$ to the
+conductor-$5$ new part, and $\ker\alpha^*\cap\ker\beta^*\cap N^\varepsilon$ is the orthogonal complement in $N^\varepsilon$ of the
+six-dimensional image: its dimension is $39-6=33$ and $38-6=32$ (check \texttt{A8} of
+\texttt{replay/\allowbreak replay\_old\_single.py}).
+(5) $\alpha1=\beta1=2$, and the $320\times92$ matrix $(\alpha\mid\beta)$ has rank $91$ (a rank modulo $1{,}000{,}003$;
+check \texttt{A9} of \texttt{replay/\allowbreak replay\_old\_single.py}), so its kernel is the line of $(1,-1)$.
+\end{proof}
+
+For a conductor-$5$ eigenvector $f$ with ruling eigenvalues $a,a'$ at $P_3,P_3'$,
+\[
+\langle\alpha f,\alpha f\rangle=\langle\beta f,\beta f\rangle=(16+aa')\|f\|^2,\qquad
+\langle\alpha f,\beta f\rangle=4(a+a')\|f\|^2,
+\]
+\[
+\|\alpha f\pm\beta f\|^2=2(a\pm4)(a'\pm4)\|f\|^2 .
+\]
+
+\subsection{The doubled planes}
+\begin{proposition}\label{prop:doubled}
+For each of the three triples $t$ and each orientation $\varepsilon$, the $t$-eigenspace of $J$ in $N^\varepsilon$ is the plane
+$N^\varepsilon(t)=\operatorname{span}(\alpha f_t^\varepsilon,\beta f_t^\varepsilon)$, where $f_t^\varepsilon$ spans the conductor-$5$ line. The partial
+dual $\tau_3$ exchanges $\alpha f$ and $\beta f$, so it acts by $+1$ on $\alpha f+\beta f$ and by $-1$ on $\alpha f-\beta f$;
+$\tau_5$ acts by the scalars $-1,-1,+1$ respectively (check \texttt{A10} of \texttt{replay/\allowbreak replay\_old\_single.py}).
+\end{proposition}
+
+\begin{remark}[the ruling label is intrinsic]\label{rem:intrinsic}
+For a basis $b$ of a lattice in $V$ with Gram matrix $G_b$ put $c_b=\sqrt{\det G_b/61}$ ($15$ at conductor $15$, $5$ at
+conductor $5$). For vectors $e_1,e_2,f_1,f_2$ of $V$ the product $\det_b(e_1,e_2,f_1,f_2)\,c_b$ does not depend on $b$: if
+$b'=bU$ with $\det U>0$ then $\det_{b'}=\det_b/\det U$ and $c_{b'}=c_b\det U$. So $\lambda(W)$ depends only on the plane $W$
+of $X_p/pX_p$, the orientation of $V$ and the root $s$, for any $p$-integral $e_i,f_j$ with $B(e_i,f_j)\equiv\delta_{ij}$
+(two choices of $f$ differ by vectors of $W^\perp=W$). If two lattices agree at $p$, as $M$ and its overlattices and
+sublattices at $3$ do, the vectors can be taken in their intersection, so both read the same label. Hence each family
+of rulings is a local operation at $p$ read by the same rule at both levels, and hypothesis (H3) below is a consequence
+of the definitions rather than an assumption.
+\end{remark}
+
+\begin{theorem}[equal squared ruling differences on the doubled planes]\label{thm:equal-squares}
+Assume, as above: (H1) $\alpha,\beta$ are the sums over the two index-$3$ overlattices and sublattices, with marks and
+orientation carried as stated; (H2) each good operator at a prime $\ell\ne3$ is an $\ell$-local correspondence given by a
+relative position, possibly with the form scaled by a power of $\ell$; (H3) both levels read ruling labels by the same rule
+with the same $\sqrt{61}\bmod p$; (H4, measured) the $t$-eigenspace of the conductor-$5$ new quotient is a line in each
+orientation. Let $p$ split in $K$ with $p\notin\{3,5\}$. Then:
+\begin{enumerate}
+\item $\Phi(p)^2=R_p^2-4B_p$ acts on $N^\varepsilon(t)$ by an integer $c_p(t)$, the same on the two copies and on the two
+orientations, equal to the action of $\Phi^{(5)}(p)^2$ on $f_t^\varepsilon$.
+\item $c_p(t)=(a-a')^2$, where $a,a'$ are the eigenvalues of $T(P),T(P')$ on a common eigenvector of the conductor-$5$ pair
+space; $a,a'\in\Z$ and $c_p(t)$ is a rational square. If $\Phi^{(5)}(p)$ vanishes there then $a=a'$ and $c_p(t)=0$.
+\item The algebra of good operators at primes other than $3$ (individual rulings included) acts on
+$N(t)=N^+(t)\oplus N^-(t)$ as on $\Pi_5(t)\otimes\Q^2$, where $\Pi_5(t)$ is the conductor-$5$ pair space. Every
+orientation-preserving such operator is a scalar on each plane.
+\end{enumerate}
+The statement needs no globally calibrated prime label: $\Phi(p)^2=R_p^2-4B_p$ is label-free.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:maps}(3), $\Phi(p)\alpha=\alpha\Phi^{(5)}(p)$ and $\Phi(p)\beta=\beta\Phi^{(5)}(p)$, hence
+$\Phi(p)^2(\lambda\alpha f+\mu\beta f)=\lambda\alpha(\Phi^{(5)2}f)+\mu\beta(\Phi^{(5)2}f)$. At conductor $5$, $\Phi^{(5)}(p)^2$
+preserves orientation and commutes with $J$, and the $t$-eigenspace is a line (H4), so it acts by a scalar. On the pair
+space $T(P)$ and $T(P')$ commute (in the local model $V_p\cong(M_2(\Q_p),\det)$ the two families are left and right
+multiplication by elements of determinant $p$, which commute, and their composites give each $p$-neighbour once, so
+$T(P)T(P')=T(P')T(P)=B_p$); on a common eigenvector they act by $a,a'$, and $\Phi^{(5)}$ exchanges the two orientation
+lines, so the scalar is $(a-a')^2$ on both. The rational-square statement is the single-copy argument of
+Section~\ref{sec:single} applied to the conductor-$5$ pair space with field $\Q$, with witnesses $c_{13}=64$, $9$ for the
+first two systems and $c_{19}=64$ for the third (checks \texttt{A2}, \texttt{A3} of
+\texttt{replay/\allowbreak replay\_old\_single.py}). Item (3) is the same computation for every good operator.
+\end{proof}
+
+\paragraph{Exceptional primes.} At $3$ the statement fails: $\tau_3$ commutes with $\iota$ but exchanges $\alpha f$ and
+$\beta f$, so it has eigenvalues $+1$ and $-1$ on each plane. At $5$ there is no pair of rulings ($V_5$ is anisotropic: $D=(-2,-5)$ is ramified at $5$, so $V_5$ has no isotropic planes); the
+$5$-local $\tau_5$ commutes with $\alpha,\beta$ and is a scalar. At non-split primes $\Phi$ is not defined. So the theorem
+covers every good split prime ($2$, $7$, $11$ are inert and $61$ ramifies).
+
+\paragraph{What is used.} Proved here: Proposition~\ref{prop:maps}, Remark~\ref{rem:intrinsic} and the derivations of
+Proposition~\ref{prop:doubled} and Theorem~\ref{thm:equal-squares}. Computed exactly: (H4), the dimensions of the doubled
+planes, the three square witnesses and the values below. Not used: base change, Jacquet--Langlands, multiplicity one, the
+Ramanujan bound or the names of the LMFDB forms.
+
+\paragraph{Measured values.}
+\begin{center}\small
+\begin{tabular}{lcccl}
+\toprule
+System & $c_{13}$ & $c_{19}$ & $c_{41}$ & eigenvalues of $T(P_{13})$ on $\operatorname{span}(f^+,f^-)$ at conductor $5$\\
+\midrule
+$(-6,-10,6)$ & $64$ & $64$ & $16$ & $4,-4$\\
+$(-6,5,1)$ & $9$ & $144$ & $36$ & $-1,-4$\\
+$(2,-10,-2)$ & $0$ & $64$ & $0$ & $-2,-2$ ($T(P_{13})=-2$, so $\Phi^{(5)}(13)=0$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These values are checked on both copies and both orientations at conductor $15$, and on both orientations at
+conductor $5$ at $13$ and $19$ (checks \texttt{A2}, \texttt{A4}, \texttt{A6} of \texttt{replay/\allowbreak replay\_old\_single.py});
+at the held-out prime $47$ the doubled planes give $c_{47}=4,9,16$ on both copies and both orientations (check \texttt{C1}).
+With the conductor-$5$ rulings at $41$ and $47$ built by the rebuild of Section~\ref{sec:construction},
+\texttt{regen/\allowbreak old5\_values.py} finds the same values at conductor $5$ on both orientations: $c_{41}=16,36,0$ and
+$c_{47}=4,9,16$ for the three systems (checks R1--R3; the program reads only the rebuild folder and requires the digest
+of \texttt{REBUILD.json} printed in \texttt{regen/README.md}).
+In the zero cases $\Phi(p)$ itself vanishes on both copies (check \texttt{A7}).
+
+\paragraph{Controls.} The crossed-label identity $T(P)\alpha=\alpha T(P')$ fails at $13$ and $19$. A reversed transport
+$\alpha\circ\iota_5$ crosses the labels and is invisible to the squares, as the label-free form predicts. A twisted
+transport (orientation error on the transports into one class on which $\iota$ has no fixed flag, or a sign twist) makes
+the intertwining of $B_7,B_{11},T_{61},B_{13},\Swap,\Phi(13)^2,\Phi(19)^2$ fail. (An orientation control on a class whose
+flags are $\iota$-fixed is vacuous; $44$ of the $60$ classes have such flags.)
+
+\paragraph{Construction receipts.} The second construction enumerated all $40$ projective points and $40$ dual hyperplanes over $\mathbb F_3$ at
+each of the $60$ conductor-$15$ classes and found exactly two integral overlattices of index $3$ and two sublattices
+integral after dividing the form by $3$ in every class; the $120+120$ transports reconstruct all $320$ rows of each map;
+each matrix has rank $46$, their concatenation rank $91$, and $\beta=\tau_3\alpha$. The images of the six conductor-$5$
+eigenlines span two dimensions per line and match the stored vectors up to normalization.
+
+\paragraph{Checks.} \texttt{replay/\allowbreak replay\_old\_three.py} ($24$ exact checks of the first construction),
+\texttt{replay/\allowbreak controls/\allowbreak ctlA.py} (label-free squares and the transport controls), \texttt{replay/\allowbreak replay\_records.py}
+(check \texttt{K4}: the counts of the second construction against the first) and
+\texttt{replay/\allowbreak replay\_old\_single.py} (checks \texttt{A1}--\texttt{A8}: the conductor-$5$ lines, the planes, the
+values above, Proposition~\ref{prop:maps}(4), and \texttt{C1} at $47$).

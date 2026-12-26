@@ -1,0 +1,43 @@
+\section{Claim table}\label{app:claims}
+
+Each significant assertion has an identifier. ``Kind'' is one of: \emph{finite} (exact computation on the supplied inputs
+plus a written deduction); \emph{construction} (the inputs are the lattice operators); \emph{imported} (a published
+theorem whose hypotheses are checked in the text); \emph{proof here} (a proof written in this paper). ``Test'' names the
+program of the package that checks the finite part; ``independent'' means a second implementation or reading by someone
+other than the author of the first. All review so far is internal (Section~\ref{sec:credits}). The identifier C17 is not
+used in this edition.
+
+\begingroup\small
+\begin{longtable}{>{\raggedright}p{1.0cm}>{\raggedright}p{4.1cm}>{\raggedright}p{2.5cm}>{\raggedright}p{3.4cm}p{2.6cm}}
+\toprule
+ID & Assertion and domain & Where proved & Test; independent check & Kind; scope\\
+\midrule\endhead
+C01 & the $18$ inputs and their SHA-256; flag coordinates & Sec.~\ref{sec:flags} & quick and full routes (integrity) & finite; says what the inputs are\\
+C02 & identities of the $13$ operators on $\Q^{320}$ & Lemma~\ref{lem:identities} & \texttt{replay\_intertwiner}; independent implementation & finite; computed operators only\\
+C03 & $\dim S,E,N$ and the $39/38$ split & Prop.~\ref{prop:dims} & quick check (fixed-point count); \texttt{replay\_intertwiner} & finite; by hand from the flag table\\
+C04 & joint kernels $(11,10),(2,1),(1,0)$ on $N$ & Lemma~\ref{lem:joint-kernels} & \texttt{replay\_intertwiner} & finite\\
+C05 & $\rank\Delta_\pm=38$; $L$ a rational line & Thm.~\ref{thm:A}(1) & quick check (minor $6\bmod13$); exact ranks & finite\\
+C06 & $\Delta_-(N^-)=L^\perp\cap N^+$ & Thm.~\ref{thm:A}(2) & \texttt{replay\_intertwiner} & finite; uses $w$-self-adjointness\\
+C07 & intertwining of the $9$ orientation-preserving operators & Thm.~\ref{thm:A}(3) & quick check; \texttt{replay\_intertwiner} & finite; uncomputed operators need Thm.~\ref{thm:dictionary}(5)\\
+C08 & $\Phi(47)L=0$ & Thm.~\ref{thm:A}(4) & \texttt{replay\_intertwiner} & finite; value not determined by (4)\\
+C09 & the fifteen values on $L$ & Thm.~\ref{thm:A}(5) & quick check (traces); \texttt{replay\_intertwiner} & finite\\
+C10 & $E_0=\{B_7=2,B_{11}=-22\}$ is a line, $=L$, $\iota=+1$ & Thm.~\ref{thm:B} & \texttt{replay\_line}; \texttt{replay\_flag\_line} & finite; the measured sign\\
+C11 & simple spectrum of $10J+\tau_3$ on $N^-$; $77=1+2\cdot32+3\cdot4$ & Sec.~\ref{sec:theoremA} & \texttt{replay\_old\_single} (B7: the simple spectrum; B2: the count); \texttt{controls/\allowbreak ctlB} & finite\\
+C12 & the matrices are the lattice operators & Sec.~\ref{sec:construction} & \texttt{replay\_places} (two constructions); \texttt{regen/} rebuild & construction; labels at $19,41,47$ uncalibrated\\
+C12b & label changes alter only the sign of $\Phi(p)$; all eight sign patterns give the same $L$ & Rem.~\ref{rem:labels} & two independent exact checks & finite; consistent relabelling only\\
+C13 & dictionary at the flag level & Thm.~\ref{thm:dictionary}, App.~\ref{app:dictionary} & internal reading; checks A.7 & proof here; imports Roberts, Hasse, Hasse--Schilling\\
+C14 & $L$ is the flag line of $\BC(30a)$ & Prop.~\ref{prop:thirtya} & internal reading; \texttt{replay\_genus\_mass} (the genus count) & imported (JL 14.4, 15.1; Langlands; strong approximation; Casselman; Atkin--Lehner); needs C13\\
+C15 & the fifteen values agree with $30a$ & Sec.~\ref{sec:line} & \texttt{replay\_flag\_line} & finite; not an identification\\
+C16 & orientation as a product of local involutions & Thm.~\ref{thm:P} & internal readings & imported; hypotheses (M) and at $5$ (both hold here)\\
+C18 & predicted signs for $15a$, $20a$, $30a$ & Cor.~\ref{cor:signs} & internal readings; agreement with measurement & imported; needs C13; (M) assumed for $20a$\\
+C19 & the maps $\alpha,\beta$ at $3$ & Sec.~\ref{sec:old} & \texttt{replay\_old\_three}; second construction; \texttt{regen/}; \texttt{replay\_old\_single} (A1, A5, A8) & construction and finite\\
+C20 & equal squared differences on both copies & Thm.~\ref{thm:equal-squares} & \texttt{controls/\allowbreak ctlA}; \texttt{replay\_old\_single} (A2--A7, C1); internal reading & proof here; hypotheses H1--H4\\
+C21 & single-copy square classes; the quartic factor & Prop.~\ref{prop:single} & \texttt{controls/\allowbreak ctlB}, \texttt{ctlC}; \texttt{replay\_old\_single} (B1--B5, C0--C2); internal reading & proof here; nonzero values only\\
+C22 & quick check & Sec.~\ref{sec:repro} & clean extraction test & finite\\
+C23 & full replay with controls & Sec.~\ref{sec:repro} & clean extraction test & finite\\
+C24 & rebuild of the inputs from $73$ Gram matrices & Sec.~\ref{sec:construction} & \texttt{regen/}; search-free witness check; masses: \texttt{replay\_genus\_mass} & construction; mass check, not a density computation\\
+C25 & the common kernel $K$ of $\Phi(13),\Phi(19),\Phi(41)$ on $\Q^{320}$: $\dim K=128$, $\iota=+1$ on $K$, $K\subset\ker\Phi(47)$, $K\cap N=L$ & Prop.~\ref{prop:flag-kernel} & \texttt{replay\_kernel}, \texttt{replay\_kernel\_lf}: two independent implementations & finite\\
+C26 & $\iota=+1$ on every base change with a flag-fixed vector (also at the vertex and edge levels) & Cor.~\ref{cor:flag-kernel} & internal readings & needs C13 and the split-place property only\\
+\bottomrule
+\end{longtable}
+\endgroup

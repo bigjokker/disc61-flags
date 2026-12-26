@@ -1,0 +1,229 @@
+\section{Interpretation III: a period explanation of the signs}\label{sec:periods}
+
+This section predicts orientation signs without measuring them; it proves Theorem~\ref{thm:D}. Its conclusions agree
+with the measurement of Theorem~\ref{thm:B}, but logically the two routes are independent: the prediction uses the
+dictionary and the imports named below, and no measured sign. For the two signs $+1$ of $15a$ and $30a$ at the flag, edge and vertex levels there is also a
+period-free proof (Section~\ref{sec:noperiods}); this section is needed for the sign $-1$ of $20a$ at the odd level and for the
+local reasons behind all three. \claim{C16--C18}
+
+\subsection{The canonical involution}
+Let $\Pi$ be an infinite-dimensional automorphic representation of $B^\times(\A_K)$ with trivial central character and
+$\Pi^\sigma\cong\Pi$, realized as a space of functions on $B^\times\backslash B^\times(\A_K)$ ($B$ is totally definite), and
+assume \textbf{(M)}: $\Pi$ occurs only once in the automorphic forms. Then $A\varphi=\varphi\circ\sigma$ maps $\Pi$ to itself,
+because $A(\Pi)$ is an irreducible subspace isomorphic to $\Pi^\sigma\cong\Pi$; (M) is multiplicity one for $B^\times$,
+which~\cite{JL70} does not prove (its Proposition~11.1.1 concerns $GL_2$), and below it is verified on the data or
+assumed; $A\Pi(b)=\Pi(\sigma b)A$ and $A^2=1$. By
+Schur, $A$ is determined up to sign by these two properties, and $A=c\cdot\bigotimes_vA_v$ for any choice of local
+involutions $A_v$, with $c=\pm1$ depending on the choice. If $\sigma(\tilde U)=\tilde U$, then $A$ preserves
+$\Pi^{\tilde U}$ and acts there as the orientation reversal $\iota$ (Theorem~\ref{thm:dictionary}(3); this needs
+$\sigma(\tilde U)=\tilde U$, which holds at the vertex, edge, odd (base point $z_0=1$) and flag levels).
+
+By Jacquet--Langlands~\cite{JL70}, Theorem~14.4, whose local hypothesis holds by strong approximation as in
+Proposition~\ref{prop:thirtya}(iii), $JL(\Pi)$ is cuspidal; it is $\sigma$-invariant, so by Langlands' base change
+(property~B)) $JL(\Pi)=\BC(\pi)$ for a cuspidal $\pi$ of $GL_2(\A_\Q)$, unique up to $\pi\otimes\chi$ with
+$\chi=\chi_{K/\Q}$; $\omega_\pi\in\{1,\chi\}$. Put $\chi_\Pi=\chi$ if $\omega_\pi=1$ and $\chi_\Pi=1$ if $\omega_\pi=\chi$.
+
+\subsection{\texorpdfstring{Periods over $D^\times$}{Periods over the definite quaternion algebra}}
+For $d\in D^\times$, $\rho(\nrd d,d)$ fixes $\sqrt{61}\in V$; the stabilizer of the line $\Q\sqrt{61}$ in $B^\times/K^\times$
+is $D^\times/\Q^\times$ (Hilbert~90). For a quadratic character $\eta$ of $\A_\Q^\times/\Q^\times$ put
+\[
+\ell_\eta(\varphi)=\int_{D^\times(\Q)\A_\Q^\times\backslash D^\times(\A_\Q)}\varphi(d)\,\eta(\nrd d)\,dd .
+\]
+Since $\sigma$ fixes $D^\times(\A_\Q)$ pointwise, $\ell_\eta(A\varphi)=\ell_\eta(\varphi)$. Locally, let $\ell_v$ be a
+nonzero $(D_v^\times,\eta_v\circ\nrd)$-invariant form on $\Pi_v$. It is unique up to scalar: at a place not split in $K$
+by Flicker's Proposition~11 (after twisting $\Pi_v$ by a character of $K_v^\times$ extending $\eta_v$; no central
+character hypothesis is needed), and at a split place by Schur's lemma, including at $5$ and $\infty$. Since $\sigma$
+fixes $D_v^\times$, $\ell_v\circ A_v=\pm\ell_v$; let $A_v^\ell$ be the local involution with $\ell_v\circ A_v^\ell=\ell_v$.
+
+\begin{proposition}[pure tensor]\label{prop:pure}
+If $\ell_\eta\not\equiv0$ on $\Pi$, then $A=\bigotimes_vA_v^\ell$ for this $\eta$.
+\end{proposition}
+\begin{proof}
+By local uniqueness $\ell_\eta=\bigotimes\ell_v$ with every $\ell_v\ne0$. Take $x=\otimes x_v$ with $\ell_\eta(x)\ne0$
+and $x_v$ spherical outside a finite set $S$. For $v\notin S$, $y\mapsto\ell_\eta(x_S\otimes y\otimes\varphi^{\circ,S\cup\{v\}})$
+is a local invariant form that is nonzero on $\varphi_v^\circ$; hence $\ell_v(\varphi_v^\circ)\ne0$ for almost all $v$,
+$A_v^\ell$ fixes $\varphi_v^\circ$, and $\bigotimes A_v^\ell$ is defined. It and $A$ are involutions intertwining $\Pi$
+with $\Pi\circ\sigma$, so they agree up to sign, and both fix $\ell_\eta\ne0$.
+\end{proof}
+
+\begin{theorem}[nonvanishing period; imported]\label{thm:period}
+For $\Pi$ as above, $\ell_\eta\not\equiv0$ for $\eta=\chi_\Pi$.
+\end{theorem}
+\begin{proof}[Derivation]
+We use Jacquet--Lai~\cite{JacquetLai}, Theorem~(1.3), p.~244. Its hypotheses (1.1):
+$M'$ is a quaternion division algebra over $F$ such that (1) $M'(E)$ is a division algebra and (2) every place where
+$M'_v$ is division splits in $E$; the representation has central character trivial on $\A_E^\times$. Here $F=\Q$,
+$E=K$, $M'=D$, ramified at $\{5,\infty\}$; both places split in $K$, which gives (2), and $D\otimes K$ is ramified at the
+four places above them, which gives (1). The theorem says that an infinite-dimensional $\pi'$ is distinguished if and
+only if its cuspidal transfer $\pi$ is; and $\pi$ is distinguished if it is the base change of a cuspidal representation with central character $\chi_{E/F}$
+(Flicker~\cite{Flicker88}, Proposition in \S5, p.~311, restated as Proposition~0.1 of~\cite{Flicker}; it assumes that every
+archimedean place of $F$ splits in $E$, which holds since $K$ is real. For this direction the printed proof, p.~312,
+combines $L(s,r(\pi),V)=L(s,\pi_0\otimes\pi_0,V)\,L(s,\omega_0\chi)/L(s,\omega_0)$ with the theorem on p.~297 that
+$L(s,r(\pi),V)$ has a pole at $s=1$ exactly when $\pi$ is distinguished, and needs that $L(s,\pi_0\otimes\pi_0,V)$ does
+not vanish at $s=1$. Jacquet--Lai state the characterization on p.~244 without proof.)
+\emph{Case $\omega_\pi=\chi$:} $\Pi$ has trivial central character and is distinguished, $\eta=1$.
+\emph{Case $\omega_\pi=1$:} let $\xi$ be a Dirichlet character of order $4$ and conductor $61$ ($61\equiv1\bmod4$); it is odd
+($-1$ is $g^{30}$ for a generator $g$). Then $\kappa=\xi\circ N_{K/\Q}$ is a quadratic Hecke character of $K$ with
+$\kappa|_{\A_\Q^\times}=\chi$; $\kappa\circ\nrd$ is trivial at the real places because $\nrd>0$ on $\mathbb H^\times$; and
+$\Pi\otimes\kappa\circ\nrd$ corresponds to $\BC(\pi\otimes\xi)$, with central character $\chi$. By the first case it is
+distinguished, and $\kappa(\nrd d)=\chi(\nrd d)$ for $d\in D^\times(\A_\Q)$.
+\end{proof}
+
+\subsection{Local involutions}
+\begin{lemma}[split places]\label{lem:split}
+Let $v$ split in $K$, so $\Pi_v=\pi_v\boxtimes\pi_v$ and $\ell_v$ is an invariant pairing of $\pi_v$ with itself.
+Assume $\pi_v^C$ is a line for some compact subgroup $C$. Then the pairing is symmetric and $A_v^\ell$ is the exchange of
+the two factors.
+\end{lemma}
+\begin{proof}
+The $C$-average is self-adjoint for the pairing, so its restriction to $\pi_v^C$ is nondegenerate; on a line it is
+symmetric, and $\beta(y,x)=\pm\beta(x,y)$ globally forces $+$. The exchange then fixes $\ell_v$.
+\end{proof}
+
+The hypothesis holds for every split $p\ne5$ (Casselman's newform theorem: $\pi_p^{K_1(p^c)}$ is a line for generic
+$\pi_p$; the one-dimensional case is trivial) and at $\infty$ (the zero-weight line of $V_k$ for $SO(3)$). At the two
+places over $5$, where $D_5$ is division, it holds when $\pi_5$ is one-dimensional; this is the hypothesis of
+Theorem~\ref{thm:P}.
+
+\begin{remark}[the hypothesis at $5$ at the levels of this paper]\label{rem:auto5}
+At the vertex, edge, odd and flag levels $U_5\supset\mathcal O_{D_5}^\times\times\mathcal O_{D_5}^\times$. As $\mathcal O_{D_5}^\times$
+is normal in $D_5^\times$ with quotient $\Z$, an irreducible $\pi_5$ with $\pi_5^{\mathcal O_{D_5}^\times}\ne0$ is
+one-dimensional. So every $\Pi$ with $\Pi^{\tilde U}\ne0$ at these levels satisfies the hypothesis of
+Theorem~\ref{thm:P}.
+\end{remark}
+
+\begin{lemma}[non-split places; Whittaker comparison]\label{lem:L}
+Let $v$ be inert or ramified in $K$, $E=K_v$, $F=\Q_v$, $\psi^+=\psi_0\circ\mathrm{Tr}$, and let $A_v^{\mathrm{Wh}}$ be
+$W\mapsto W\circ\sigma$ on the $\psi^+$-Whittaker model of a generic $\Pi_v$. Then
+$\ell_v\circ A_v^{\mathrm{Wh}}=\eta_v(-1)\ell_v$. Here $\eta_v(-1)=1$ at every place, because $(39+5\sqrt{61})/2$ has
+norm $-1$; so $A_v^\ell=A_v^{\mathrm{Wh}}$.
+\end{lemma}
+\begin{proof}
+With $\delta=\sqrt{61}$, $\psi^-=\psi^+(\delta\,\cdot)$ is trivial on $F$, and $W^-(g)=W^+(\mathrm{diag}(\delta,1)g)$ is
+$\psi^-$-Whittaker with $(A^{\mathrm{Wh}}\xi)(x)=\xi(-\sigma x)$ in the Kirillov model. On $\mathcal S(E^\times)$ the
+restriction $T$ of $\ell_v$ is killed by $(\psi^-(bx)-1)\xi$ for $b\in F$, so its support lies in $F^\times$, and
+$\mathrm{diag}(a,1)$-equivariance gives $T(\xi)=c_0\int_{F^\times}\xi(a)\eta(a)\,d^\times a$. If $c_0=0$, $\ell_v$ would be
+invariant under $N(E)$ and the opposite unipotent group, hence under $SL_2(E)$, which is impossible for an
+infinite-dimensional $\Pi_v$; so $c_0\ne0$. Since $A^{\mathrm{Wh}}$ commutes with $GL_2(F)$, $\ell\circ A^{\mathrm{Wh}}=\pm\ell$,
+and one $\xi\in\mathcal S(E^\times)$ with $\ell(\xi)\ne0$ fixes the sign as $\eta(-1)$.
+\end{proof}
+
+\begin{lemma}[induced models]\label{lem:induced}
+(a) If $\Pi_v\subset I(\mu_1,\mu_2)$ with $\mu_i$ unramified, then $A_v^\ell$ acts by $+1$ on the spherical line, on the
+Iwahori line of the Steinberg subrepresentation, and on every translate of these vectors by an element of $GL_2(\Q_v)$,
+since $A_v^{\mathrm{Wh}}$ commutes with $\Pi_v(g)$ for $g\in GL_2(\Q_v)$. (The Whittaker functional of the induced representation is nonzero on
+the Steinberg subrepresentation, because the one-dimensional quotient is not generic; and $\lambda(f\circ\sigma)=\lambda(f)$
+by $\sigma$-invariance of $\psi^+$ and of the measure.)
+(b) If $\Pi_v=I(\theta,\theta^{-1})$ with $\theta\circ\sigma=\theta^{-1}$ on $\mathfrak o^\times$, then $A$ carries $f_1$ to the
+line of $f_w$.
+\end{lemma}
+
+\begin{theorem}[orientation as a product of local involutions]\label{thm:P}
+Let $\Pi$ be an infinite-dimensional automorphic representation of $B^\times(\A_K)$ with trivial central character,
+$\Pi^\sigma\cong\Pi$, satisfying (M), and \textbf{$\Pi_w$ one-dimensional at the two places $w$ over $5$}. Then $A=\bigotimes_vA_v$, where
+$A_v$ is the exchange of the factors of $\Pi_v=\pi_v\boxtimes\pi_v$ if $v$ splits in $K$, and $W\mapsto W\circ\sigma$ on
+the $(\psi_0\circ\mathrm{Tr})$-Whittaker model of $\Pi_v$ otherwise. For every $\sigma$-stable $\tilde U=\prod U_v$,
+\[
+\operatorname{tr}(A\mid\Pi^{\tilde U})=\prod_v\operatorname{tr}(A_v\mid\Pi_v^{U_v}).
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:period} and Proposition~\ref{prop:pure} give $A=\bigotimes A_v^\ell$ for $\eta=\chi_\Pi$.
+Lemma~\ref{lem:split} identifies $A_v^\ell$ at split places (the hypothesis at $5$ is used here) and
+Lemma~\ref{lem:L} at the others. The trace formula is the trace of a tensor product.
+\end{proof}
+
+
+\subsection{\texorpdfstring{The sign at $2$ on the odd compact}{The sign at 2 on the odd compact}}
+Use $I=\{g\in GL_2(\mathfrak o_2):g_{12}\in2\mathfrak o_2\}$ (upper-right entry; this is the Iwahori normalized by
+$h=\left(\begin{smallmatrix}0&2\\1&0\end{smallmatrix}\right)$, not the one with $g_{21}\in2\mathfrak o_2$) and
+$I^+=\{g\in I:g_{11}\equiv g_{22}\equiv1\}$. The physical odd compact is $K_2^\times(I^+\sqcup I^+h)$ in the coordinate
+$c=JbJ^{-1}$ of Appendix~\ref{app:dictionary}, A.2; since $\sigma(J)=J$, $\Pi(J)$ commutes with $A$ and carries the fixed
+vectors of one coordinate to those of the other, so the sign is the same in either coordinate.
+
+\begin{proposition}\label{prop:sign2}
+If $JL(\Pi)$ has type $I(\theta,\theta^{-1})$ at $2$, with $\theta$ of order $3$ on $\mathbb F_4^\times$ and trivial on
+$1+2\mathfrak o$, then $\Pi_2^{K_2^\times(I^+\sqcup I^+h)}$ is the line of $f_1+\Pi(h)f_1$, and $A$ acts on it by
+$\eta_2(\det h)=\theta(2)$, with $\eta=\chi_\Pi$: $-1$ if $\omega_\pi=1$ and $+1$ if $\omega_\pi=\chi$.
+\end{proposition}
+\begin{proof}
+$\Pi^{I^+}=\langle f_1,f_w\rangle$ with $I/I^+=T(\mathbb F_4)$ acting by the distinct characters $\theta(a/d)$, $\theta(d/a)$;
+$\Pi(h)^2=\Pi(2)=1$, so the fixed line is $\langle f_1+\Pi(h)f_1\rangle$. The form $\ell=\int_{GL_2(\Z_2)}$ is a nonzero
+$(GL_2(\Q_2),\eta_2\circ\det)$-form with $\ell(f_1)=2/3$, $\ell(f_w)=1/3$. By Lemma~\ref{lem:induced}(b), $Af_1$ lies on the
+line of $f_w$, which is the line of $\Pi(h)f_1$, and the transport rule gives $A^\ell f_1=\eta_2(\det h)\Pi(h)f_1$ with
+$\eta_2(-2)=\theta(2)$. A direct check without the intertwining operator: $\lambda(f_w)=1/4$, $\lambda(f_1)=1/2$ (Gauss sum
+$G=2$), so $A^{\mathrm{Wh}}f_1=2f_w$ and $\ell(A^{\mathrm{Wh}}f_1)=\ell(f_1)$; and $\Pi(h)f_1=2\theta(2)f_w$. For $20a$,
+$a_2=0$, the component at $2$ is the depth-zero dihedral supercuspidal from such a $\theta$, and $\omega_\pi=1$ gives
+$\theta(2)=-1$.
+\end{proof}
+
+\subsection{The signs at the levels of this paper}
+\begin{corollary}\label{cor:signs}
+For $f\in\{15a,20a,30a\}$ let $\Pi_f$ be the automorphic representation of $B^\times(\A_K)$ with
+$JL(\Pi_f)=\BC(\pi_f)$. For $30a$ and $15a$ it exists and satisfies (M) by Proposition~\ref{prop:thirtya} and the
+paragraph after it. For $20a$ this is assumed: it is the direction $GL_2\to B^\times$ of the global Jacquet--Langlands
+correspondence with multiplicity one. At the vertex, edge, odd and flag levels (Theorem~\ref{thm:dictionary} and
+Appendix~\ref{app:dictionary}, A.8), $\iota=A$ acts:
+by $+1$ on the fixed vectors of $\Pi_{15a}$ at each of the four levels (a line at the vertex, edge and odd levels; at the flag level a plane, whose endpoint-odd line is the control line of Remark~\ref{rem:15a});
+by $-1$ on the two-dimensional fixed space of $\Pi_{20a}$ at the odd level;
+by $+1$ on the fixed line of $\Pi_{30a}$ at the flag level, which is endpoint-odd.
+\end{corollary}
+\begin{proof}
+Each $\Pi_f$ satisfies (M), is infinite-dimensional, $\sigma$-invariant, has trivial central character and is one-dimensional over $5$, and
+each level is $\sigma$-stable. Every place other than those listed gives a spherical line with sign $+1$. The local signs:
+\begin{center}\footnotesize
+\begin{tabular}{>{\raggedright}p{2.9cm}>{\raggedright}p{2.9cm}>{\raggedright}p{2.6cm}>{\raggedright}p{2.4cm}p{1.6cm}}
+\toprule
+Form, level & at $2$ (inert) & at $3$ (split) & at $5$ (split) & product\\
+\midrule
+$15a$, vertex & spherical, $+1$ & $\St\otimes\eta$, line, $+1$ & trivial character, $+1$ & $+1$\\
+$15a$, edge / odd & $\varphi+\Pi(h)\varphi$, $+1$ & $+1$ & $+1$ & $+1$\\
+$15a$, flags (endpoint-odd) & $\varphi-\Pi(h)\varphi$, $+1$ & $+1$ & $+1$ & $+1$\\
+$20a$, odd & $(\theta,\theta^{-1})$, $\theta(2)=-1$ & unramified plane, $+1,+1$ & $\eta\circ\nrd$, $+1$ & $-1$ (2 dims)\\
+$30a$, flags (endpoint-odd) & $\St^I$, $+1$ & $\St$, line, $+1$ & $\eta\circ\nrd$, $+1$ & $+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$20a$ has no vector at the vertex, edge or flag levels ($\theta$ is ramified, so $\Pi_2$ has no Iwahori-fixed vector), and
+$30a$ has no edge or odd vector ($h$ acts by $-1$ on $\St^{I^+}=\St^I$).
+\end{proof}
+
+\paragraph{Prediction and measurement.} The prediction for $30a$ on the flags agrees with the measurement of
+Theorem~\ref{thm:B}, and the flag-level control line of Remark~\ref{rem:15a} has $\iota=+1$, as predicted for $15a$. At the
+vertex and edge levels the signs for $15a$ also follow from Corollary~\ref{cor:flag-kernel}. The prediction $-1$ for
+$20a$ concerns the odd level, whose lattices are not part of this package; it is not measured here. The period is not
+a quantity that can be evaluated on the lattice eigenvector: the period character of the three curves is ramified at $61$,
+and the period vanishes on every function on classes at these levels; it fixes the operator $A$ on the whole representation.
+
+\paragraph{Imports.} Theorem~\ref{thm:P} and Corollary~\ref{cor:signs} use: the dictionary (Theorem~\ref{thm:dictionary},
+for $A=\iota$); Langlands' base change~\cite{Langlands}; Jacquet--Langlands~\cite{JL70}, Theorems~14.4 and~15.1, with strong
+approximation for $B^1$ (Voight~\cite{Voight}, Main Theorem~28.5.3); hypothesis~(M), verified for $15a$ and $30a$ and
+assumed for $20a$; Flicker~\cite{Flicker88}, Proposition in \S5 (restated as Proposition~0.1 of~\cite{Flicker}), and \cite{Flicker}, Proposition~11; Jacquet--Lai~\cite{JacquetLai}, Theorem~(1.3), whose printed
+hypotheses (1.1) hold here; Casselman's newform theorem~\cite{Casselman}. Theorem~\ref{thm:P} keeps its hypothesis at $5$,
+which holds at the levels of this paper (Remark~\ref{rem:auto5}).
+\claim{C16} \claim{C18}
+
+\subsection{The signs at the flag, edge and vertex levels without periods}\label{sec:noperiods}
+The predictions of Corollary~\ref{cor:signs} for $15a$ and $30a$ also follow from the finite
+Proposition~\ref{prop:flag-kernel} and the dictionary alone.
+
+\begin{corollary}[orientation of base changes at the flag, edge and vertex levels]\label{cor:flag-kernel}
+Assume Theorem~\ref{thm:dictionary} at the flag level (for the vertex and edge statements, with Appendix~\ref{app:dictionary}, A.8). Let $\Pi$ be an automorphic representation of $B^\times(\A_K)$ with
+$\Pi^{\tilde U_{\mathrm{flag}}}\ne0$ such that $T_P$ and $T_{P'}$ act on $\Pi^{\tilde U_{\mathrm{flag}}}$ by the same scalar for $p=13,19,41$; for
+example $\Pi^\sigma\cong\Pi$, or $JL(\Pi)=\BC(\pi)$ for a cuspidal $\pi$ of $GL_2(\A_\Q)$ (the components of a base change at the two
+places over a split $p$ are both $\pi_p$, and $B$ splits there). Then the orientation acts by $+1$ on $\Pi^{\tilde U_{\mathrm{flag}}}$, and
+also on $\Pi^{\tilde U_v}$ and $\Pi^{\tilde U_e}$, since vertex functions and edge functions pull back injectively to flag functions,
+compatibly with $\iota$ and the good operators. In particular $\iota=+1$ on the fixed vectors of $\Pi_{15a}$ at the vertex, edge and flag levels and of $\Pi_{30a}$
+at the flag level (both exist by Section~\ref{sec:thirtya}).
+\end{corollary}
+
+\begin{proof}
+By the dictionary the vectors of $\Pi^{\tilde U_{\mathrm{flag}}}$ (and of its whole isotypic part) are functions on proper flags on which
+$T(P)$ and $T(P')$ act by one scalar for $p=13,19,41$, hence lie in $K$; and $\iota=A$. Apply
+Proposition~\ref{prop:flag-kernel}. \claim{C26}
+\end{proof}
+
+The general statement uses the dictionary (Theorem~\ref{thm:dictionary}, with A.8 at the vertex and edge levels) and the split-place property of base change (the two
+components of $\BC(\pi)$ over a split $p$ are both $\pi_p$); it uses no Jacquet--Langlands existence, no multiplicity one,
+no dimension formula and no period. The `in particular' clause uses in addition the identifications of Section~\ref{sec:thirtya}, which rest on the newform counts at levels $15$ and $30$. It does not cover the odd level, where Proposition~\ref{prop:sign2} gives the sign
+$-1$ on $\BC(20a)$.

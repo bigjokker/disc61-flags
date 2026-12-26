@@ -1,0 +1,90 @@
+\section{The exceptional line and its measured sign}\label{sec:line}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $\ell$ be the function on the $320$ flags obtained from the archived vector (\texttt{data/FLAGS177.json}, key
+\texttt{line\_30a\_vector\_on\_representatives}: $116$ values, one per $\Swap$ orbit of its support) by
+$\ell(\Swap x)=-\ell(x)$; its support has $232$ elements. Exactly, $B_7\ell=2\ell$, $B_{11}\ell=-22\ell$, $\Swap\ell=-\ell$,
+$\iota\ell=\ell$, and $\ell$ is $w$-orthogonal to every vertex difference; so $0\ne\ell\in E_0\cap N^+$. The integer
+matrix $(B_7-2)+2(B_{11}+22)$ has rank $319$ modulo the prime $1{,}000{,}003$, hence rank at least $319$ over $\Q$; its
+rational kernel contains $E_0$ and the nonzero vector $\ell$, so it is the line $\Q\ell$ and $E_0=\Q\ell$ (replay
+\texttt{replay\_line.py}, checks \texttt{B1}--\texttt{B5}). Finally $\Delta\ell=0$, so $E_0\subseteq L$, and both are lines.
+In particular $\Swap=-1$ on $E_0$ is a consequence, not a condition. \claim{C10}
+\end{proof}
+
+So the orientation sign on $L$ is \emph{measured}: it is the eigenvalue $+1$ of the native $\iota$ on the line
+cut out by two neighbour operators. Its proof uses no automorphic theory, no period theorem and no identification of
+the line. The eigenvalues of all computed operators on $L$ are those of Theorem~\ref{thm:A}(5):
+\begin{gather*}
+(\Swap,\iota,B_7,B_{11},T_{61},\tau_3,\tau_5)=(-1,+1,2,-22,-10,-1,-1),\\
+\text{both rulings }2,-4,-6,0\text{ at }13,19,41,47 .
+\end{gather*}
+The line is \emph{new at $3$}: both old-level adjoints $\alpha^*,\beta^*$ of Section~\ref{sec:old} vanish on it.
+
+\paragraph{The orientation on the whole common kernel.} The measured sign is a special case of a finite statement about all
+$320$ flag functions, which uses no automorphic theory either.
+
+\begin{proposition}[the common kernel of the ruling differences]\label{prop:flag-kernel}
+Let $F$ be the space of rational functions on the $320$ proper flag classes and
+$K=\ker\Phi(13)\cap\ker\Phi(19)\cap\ker\Phi(41)\subset F$. Then
+\[
+\dim K=128=\#\{x:\iota x=x\},\qquad \iota=+1\ \text{on }K,\qquad K\subset\ker\Phi(47).
+\]
+$K\otimes\mathbb R$ is the sum of the joint eigenspaces in $F\otimes\mathbb R$ of $B_7,B_{11},T_{61}$ and the rulings at
+$13,19,41,47$ on which $T(P)$ and $T(P')$ agree; under $\Swap$ it splits as $84+44$ (even $+$ odd), and $K\cap N=L$.
+\end{proposition}
+
+\begin{proof}
+The operators $B_7,B_{11},T_{61}$ and $T(P),T(P')$ for $p=13,19,41,47$ commute pairwise and are self-adjoint for the
+positive definite form $\langle\ ,\ \rangle_w$ (exact matrix identities). Hence $F\otimes\mathbb R$ is the orthogonal sum of
+their joint eigenspaces $F_\mu$, $\mu$ running over the joint eigencharacters. Since $\iota T(P)\iota=T(P')$ and $\iota$
+commutes with $B_7,B_{11},T_{61}$, the involution $\iota$ maps $F_\mu$ onto $F_{\mu^\sigma}$, where $\mu^\sigma$ exchanges the values of
+$\mu$ on $T(P)$ and $T(P')$. If $\mu^\sigma\ne\mu$, $\iota$ exchanges the distinct summands $F_\mu$ and $F_{\mu^\sigma}$ and contributes $0$ to
+the trace. If $\mu^\sigma=\mu$, then $\Phi(p)=0$ on $F_\mu$ for $p=13,19,41,47$, and conversely. Since the trace of the permutation
+$\iota$ is its number of fixed points,
+\[
+128=\operatorname{tr}(\iota\mid F)=\sum_{\mu^\sigma=\mu}\operatorname{tr}(\iota\mid F_\mu)\le\sum_{\mu^\sigma=\mu}\dim F_\mu
+=\dim\bigcap_{p\in\{13,19,41,47\}}\ker\Phi(p)\le\dim K .
+\]
+On the other hand $K=\ker\bigl(\Phi(13)^2+\Phi(19)^2+\Phi(41)^2\bigr)$, because $\langle\Phi(p)^2f,f\rangle_w=\|\Phi(p)f\|_w^2$, and this
+integer matrix has rank $192$ modulo the prime $2^{31}-1$, hence rank at least $192$ over $\Q$: $\dim K\le128$. So every inequality is an
+equality: $\dim K=128$, $K=\bigcap_{p}\ker\Phi(p)$ (in particular $K\subset\ker\Phi(47)$), $K$ is the sum of the $F_\mu$ with
+$\mu^\sigma=\mu$, and $\operatorname{tr}(\iota\mid K)=\dim K$, that is, $\iota=+1$ on $K$. $\Swap$ commutes with the $\Phi(p)$, so
+$K=K^+\oplus K^-$; the ranks of the same matrix on the $\Swap$-even and $\Swap$-odd functions give $\dim K^+\le84$, $\dim K^-\le44$,
+hence equality. Finally $K\cap N$ is the joint kernel of Lemma~\ref{lem:joint-kernels}, of dimensions $(1,0)$, i.e.\ $L$.
+The ranks are checked by \texttt{replay/\allowbreak replay\_kernel.py} (checks \texttt{K0}--\texttt{K5}; it also exhibits $128$ independent integer
+vectors of $K$, so both bounds are checked directly); the identities used are those
+of Lemma~\ref{lem:identities}. \claim{C25}
+\end{proof}
+
+\paragraph{What the number $128$ means.} The equality $\dim K=128=\#\{x:\iota x=x\}$ is an equality of numbers, obtained
+from the trace of $\iota$. $K$ is not the span of the indicator functions of the $128$ fixed flags: the two spaces meet in
+dimension $39$ (computed exactly by \texttt{replay/\allowbreak replay\_kernel\_lf.py}, a second implementation of
+Proposition~\ref{prop:flag-kernel} by block linear algebra, whose check \texttt{S1} asserts that they differ). $K$ lies in
+the $\iota$-even functions, so an error that moves the target of a plane inside its $\iota$-orbit does not change $K$; such
+errors are excluded by the identities $\iota T(P)\iota=T(P')$ and $\Swap\,\Phi(p)=\Phi(p)\,\Swap$ of
+Lemma~\ref{lem:identities}, which the programs check.
+
+\begin{remark}
+The proof uses only the finite data: commutation, $w$-self-adjointness, $\iota T(P)\iota=T(P')$, the count of $\iota$-fixed flags
+and one rank. The same argument with any further good split prime $q$ for which $T(Q),T(Q')$ commute with the operators
+above and are exchanged by $\iota$ (Theorem~\ref{thm:dictionary}(3)--(5)) gives $K\subset\ker\Phi(q)$: $K$ is the $\sigma$-invariant part of
+the flag functions for the whole unramified Hecke algebra. As a check, the matrix $\Phi(13)^2+\Phi(19)^2+\Phi(41)^2$ has full rank
+$96$ on the $96$-dimensional space of $\iota$-odd functions: $K$ has no $\iota$-odd vector, as the proposition predicts.
+\end{remark}
+
+\begin{remark}[a control line]\label{rem:15a}
+The same computation for $\{\Swap f=-f,\ B_7f=-14f,\ B_{11}f=-6f\}$ gives a line over $\Q$, with $\iota=+1$, $T_{61}=-2$,
+rulings $-2,4,10,8$ at $13,19,41,47$ and $\tau_3=\tau_5=+1$. Unlike $E_0$, it is not orthogonal to the vertex
+differences, so it does not meet $N$. These are the values attached to the elliptic curve $15a$
+(Section~\ref{sec:thirtya}).
+\end{remark}
+
+\paragraph{The fifteen values and $30a$.} The elliptic curve $30a$ ($y^2+xy+y=x^3+x+2$) has, by point counts,
+\[
+a_p(30a)=-1,\,1,\,-1,\,-4,\,0,\,2,\,6,\,-4,\,-6,\,0,\,-10\quad\text{at } p=2,3,5,7,11,13,17,19,41,47,61,
+\]
+and $(61/p)=+1$ at $3,5,13,19,41,47$ and $-1$ at $2,7,11,17$. The values on $L$ are those that $30a$ predicts for these
+operators: $a_p^2-2p$ for $B_p$ at inert $p$ ($7$: $2$; $11$: $-22$), $a_p$ for each ruling at split $p$, $a_{61}$ for $T_{61}$,
+$-a_3$ for $\tau_3$ and $a_5$ for $\tau_5$ (replay \texttt{replay\_flag\_line.py}, checks \texttt{E1}--\texttt{E5}). This agreement
+at the computed primes is a finite comparison; by itself it does not identify the line, which is the content of
+Section~\ref{sec:thirtya}. \claim{C15}

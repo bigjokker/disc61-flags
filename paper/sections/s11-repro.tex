@@ -1,0 +1,58 @@
+\section{Reproducibility}\label{sec:repro}
+
+The package accompanying this paper contains the $18$ input files (\texttt{data/}, with their SHA-256 in
+\texttt{data/PROVENANCE.json}), the programs that check every finite statement (\texttt{check/} and \texttt{replay/}), the
+rebuild of the inputs from Gram matrices (\texttt{regen/}), and this paper's source. Everything runs offline with Python
+3.11 or later and its standard library (\texttt{python -I -B}; the programs refuse \texttt{-O}, although none of their checks is an \texttt{assert}).
+\texttt{VERIFY.md} lists every command with its exact expected output. Statuses are kept apart: file integrity
+(\texttt{INTEGRITY\_OK} or \texttt{INTEGRITY\_FAIL}), mathematics (\texttt{HOLDS}, \texttt{FAILS} or \texttt{NOT\_RUN})
+and the run itself (\texttt{PASS}, \texttt{FAIL} or \texttt{INCOMPLETE}).
+
+\paragraph{Quick check (about one second).} \texttt{python -I -B check/quick.py} verifies the integrity of the package and
+then, from the flag table and the operator files alone: the fixed-point counts $16,128,40$, the connected vertex graph and the
+dimensions of Proposition~\ref{prop:dims}; the rank witness of Theorem~\ref{thm:A}(1) (the minor $\equiv6\bmod13$, with the
+upper bound from the $39/38$ split); the commutation of the nine orientation-preserving operators with $\iota$ and $\Delta$ on
+$S/E$; and the fifteen values on $L$ as signed traces (Theorem~\ref{thm:A}(5)). It ends with \texttt{RESULT quick: PASS}.
+
+\paragraph{Full replay (about four minutes on one core).} \texttt{python -I -B check/full.py OUT} runs the fifteen programs of
+Table~\ref{tab:replays}, each in a fresh process with a fresh output file outside the package. A program passes only if its
+exit code, its verdict and the exact set of its named checks with their outcomes equal those recorded in
+\texttt{check/expected.json}. Two programs are controls: with one flag weight doubled, exactly the weighted
+self-adjointness check must fail (and the program must exit with $1$); after an invertible rational change of basis inside
+$N^+$ and $N^-$, every check must pass.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{>{\raggedright}p{4.0cm}>{\raggedright}p{6.4cm}p{3.6cm}}
+\toprule
+Program (\texttt{replay/}) & What it checks & Supports\\
+\midrule
+\texttt{replay\_places.py} & two constructions of the rulings at $13,19,41,47$ and of $\tau_3,\tau_5$; row sums; $\iota$-conjugation & Section~\ref{sec:construction}\\
+\texttt{replay\_intertwiner.py} & $N$ from its definition; Lemma~\ref{lem:identities}; dimensions, joint kernels, ranks, $L$, orthogonality, intertwining, values & Theorem~\ref{thm:A}\\
+\quad \texttt{--control wrong-weight} & must fail in exactly one check & control\\
+\quad \texttt{--control basis-change} & must pass & control\\
+\texttt{replay\_line.py} & $E_0$ is a line in $\Q^{320}$, lies in $N^+$ and in $\ker\Delta$ & Theorem~\ref{thm:B}\\
+\texttt{replay\_kernel.py} & the common kernel of $\Phi(13),\Phi(19),\Phi(41)$: ranks, no $\iota$-odd vector, $\Swap$ split, $47$ & Proposition~\ref{prop:flag-kernel}\\
+\texttt{replay\_flag\_line.py} & $a_p(30a)$, $a_p(15a)$ by point counts; the fifteen values; the archived vector; the $15a$ control & Section~\ref{sec:line}\\
+\texttt{replay\_old\_three.py} & $\beta=\tau_3\alpha$; intertwining; adjoint identities; doubled planes; controls & Section~\ref{sec:old}\\
+\texttt{controls/\allowbreak ctlA.py} & label-free squares $R_p^2-4B_p$ on both levels; crossed, reversed and twisted transports & Theorem~\ref{thm:equal-squares}\\
+\texttt{controls/\allowbreak ctlB.py} & the quartic factor: $c_{13}=s^2$ on the restricted operator, ratios, integrality & Proposition~\ref{prop:single}\\
+\texttt{controls/\allowbreak ctlC.py} & zero cases; the non-commuting falsifier & Proposition~\ref{prop:single}\\
+\texttt{replay\_records.py} & the shared flag coordinates; the $60$ vertex Gram matrices; the counts of the second construction at $3$ & Sections~\ref{sec:construction}, \ref{sec:old}\\
+\texttt{replay\_old\_single.py} & the conductor-$5$ lines and the doubled planes; Proposition~\ref{prop:maps}(4); the witnesses of Theorem~\ref{thm:equal-squares}; the factor table, the classes and the held-out prime $47$ & Sections~\ref{sec:old}, \ref{sec:single}\\
+\texttt{replay\_genus\_mass.py} & the genus count of route~B; $\zeta_K(-1)$, the Eichler mass and the flag mass & Sections~\ref{sec:construction}, \ref{sec:thirtya}; App.~\ref{app:dictionary}\\
+\texttt{replay\_kernel\_lf.py} & a second implementation of Proposition~\ref{prop:flag-kernel} by block linear algebra; $K$ is not the span of the fixed-flag indicators; controls & Proposition~\ref{prop:flag-kernel}\\
+\bottomrule
+\end{tabular}
+\caption{The programs of the full replay.}\label{tab:replays}
+\end{table}
+
+\paragraph{Rebuild of the inputs.} \texttt{regen/} rebuilds every operator matrix from the $73$ Gram matrices and compares
+it with the supplied file; a second program certifies each local step from a witness record without search
+(Section~\ref{sec:construction}). On the rebuild folder, \texttt{regen/\allowbreak old5\_values.py} recomputes the
+conductor-$5$ values of Section~\ref{sec:old}; \texttt{regen/\allowbreak exchange3.py} counts the classes in which a proper
+automorphism exchanges the two overlattices at $3$. \texttt{VERIFY.md} gives the commands, the expected output, the
+running time and what the rebuild does not show.
+
+\paragraph{What is not replayed.} The two original constructions in a computer algebra system (the rebuild replaces
+them), the names in the LMFDB (references only),
+and the imported theorems of Sections~\ref{sec:thirtya} and~\ref{sec:periods}.

@@ -1,0 +1,209 @@
+\section{The class--double-coset dictionary at the flag level}\label{app:dictionary}
+
+
+Notation as in Section~\ref{sec:space}: $K=\Q(\sqrt{61})$, $\omega=(1+\sqrt{61})/2$, $N=N_{K/\Q}$, $D=(-2,-5)_\Q$,
+$B=D\otimes_\Q K$, $x^*=\sigma(\bar x)$, $V=\{x\in B:x^*=-x\}$, $q=\nrd|_V$, $G=\GSO(V)$, $O\subset D$ the order of reduced
+discriminant $15$, $R=O\otimes\mathcal O_K$, $L_v=R\cap V$. Hats denote finite adelic points. ``Proper'' means determinant $+1$.
+
+\paragraph{A.1 The groups.} For $F=\Q$, $\mathbb R$ or $\Q_p$ (every $p$) put $\rho(t,b)x=t^{-1}bxb^*$ for $t\in F^\times$,
+$b\in B_F^\times$. Then
+\[
+1\to K_F^\times\xrightarrow{\ \lambda\mapsto(N\lambda,\lambda)\ }F^\times\times B_F^\times\xrightarrow{\ \rho\ }G(F)\to1
+\quad\text{is exact, and}\quad \nu(\rho(t,b))=N(\nrd b)/t^2 .
+\]
+This is Roberts~\cite{Roberts}, Proposition~2.7 (p.~271), for the quadratic quaternion algebra $B_F=K_F\otimes D_F$
+with Galois action $a=\sigma\otimes1$; Roberts allows a centre $K_F=F\times F$ (p.~269), which covers the primes split in $K$
+(display on p.~272), and $V=\sqrt{61}\,X_a$ with his $X_a$. That $\rho(t,b)$ preserves $V$, the multiplier and the kernel are
+direct; surjectivity is the imported part. The map $\sigma$ preserves $V$ and is an isometry of determinant $-1$ (it is
+$+1$ on $D^0$ and $-1$ on $\Q\sqrt{61}$), $\sigma\rho(t,b)\sigma^{-1}=\rho(t,\sigma b)$, and $\sigma|_V=-s$ with $s$ Roberts'
+improper element; so $GO(V)=G\rtimes\langle\sigma\rangle$. Consequences: $SO(V)(F)=\{\rho(t,b):N(\nrd b)=t^2\}$; the scalar
+$s\cdot\mathrm{id}$ is $\rho(s^{-1},1)$ and $\rho(1,\lambda)$, $\lambda\in K_F^\times$, is the scalar $N\lambda$, so
+$G(F)/F^\times=B_F^\times/K_F^\times$; $\nu(G(\Q_p))=N(K_p^\times)$; $G(\mathbb R)=\mathbb R_{>0}\times SO(4)$ is connected and
+every rational similitude has positive multiplier.
+
+\paragraph{A.2 Local models and stabilizers.} For a lattice $L\subset V$ let $K'_p(L)=\{g\in G(\Q_p):gL_p=L_p\}$ (these
+have unit multiplier). (H) If $p$ is not split in $K$ ($p=2$, $61$, inert $p$), $D_p=M_2(\Q_p)$, $R_p=M_2(\mathfrak o_p)$,
+and $x\mapsto Jx$ ($J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$) identifies $V_p$ with
+$\mathrm{Herm}_2(K_p)$, $q=\det$, $L_{v,p}=\mathrm{Herm}_2(\mathfrak o_p)$, and $\rho(t,b)$ acts by $y\mapsto t^{-1}cyc^\dagger$,
+$c=JbJ^{-1}$; $\sigma$ acts by $y\mapsto y^T$. At $2$ every element of $B_2^\times=GL_2(K_2)$ named below (the groups
+$I$, $I^+$, the element $h$ and the component of $\tilde U$ at $2$) is written in this coordinate $c$; in the coordinate $b$
+it becomes $J^{-1}(\cdot)J$, for instance $J^{-1}IJ=\{g:g_{21}\in2\mathfrak o_2\}$. Since $J\in GL_2(\Z_2)\subset R_2^\times$ has
+rational entries, $\sigma(J)=J$, and conjugation by $J$ preserves $R_2$, $\nrd$ and $\sigma$-stability, so the choice
+changes no statement; it is needed only to match the base flag $c_0=E_{22}$ below. (S) If $p$ splits, $B_p=D_p\times D_p$, $V_p=\{(X,-\bar X)\}\cong D_p$ with
+$q=\nrd$, $L_{v,p}=O_p$, and $\rho(t,(b_1,b_2))X=t^{-1}b_1X\bar b_2$; $\sigma$ exchanges the factors. The stabilizers of
+$L_v$ are as follows.
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{3.1cm}>{\raggedright}p{6.3cm}p{3.6cm}}
+\toprule
+$p$ & $K'_p(L_v)$ is the image of & $\nu(K'_p)$\\
+\midrule
+inert, incl.\ $2$; $61$ & $\{(t,\lambda k):\lambda\in K_p^\times,\ k\in GL_2(\mathfrak o_p),\ t\in N(\lambda)\Z_p^\times\}$ & $\Z_p^\times$; $\Z_{61}^{\times2}$\\
+split, $p\nmid15$ & $(\Q_p^\times)^2\cdot GL_2(\Z_p)^2$ (normalizer of $M_2(\Z_p)$ in each factor) & $\Z_p^\times$\\
+$3$ & $(\Q_3^\times)^2(O_0(3)^\times)^2\langle(\varpi,\varpi)\rangle$, $\varpi=\left(\begin{smallmatrix}0&1\\3&0\end{smallmatrix}\right)$ & $\Z_3^\times$\\
+$5$ & $\{(b_1,b_2):v(\nrd b_1)\equiv v(\nrd b_2)\bmod2\}=(\Q_5^\times)^2(\mathcal O_{D_5}^\times)^2\langle(j,j)\rangle$ & $\Z_5^\times$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Proof.} Non-split $p$: write $c=k_1\,\mathrm{diag}(\pi^a,\pi^b)\,k_2$ with $k_i\in GL_2(\mathfrak o_p)$ and $\pi$ a
+uniformizer of $K_p$ (Cartan decomposition). The $k_i$ preserve $\mathrm{Herm}_2(\mathfrak o_p)$, and $\mathrm{diag}(\pi^a,\pi^b)$
+sends $\left(\begin{smallmatrix}x&z\\ \bar z&w\end{smallmatrix}\right)$ to
+$\left(\begin{smallmatrix}N(\pi)^ax&\pi^a\bar\pi^bz\\ \bar\pi^a\pi^b\bar z&N(\pi)^bw\end{smallmatrix}\right)$, which lies in
+$t\,\mathrm{Herm}_2(\mathfrak o_p)$ for all $x,w\in\Z_p$, $z\in\mathfrak o_p$ only if $a=b$. So $c\in\pi^aGL_2(\mathfrak o_p)$, and the
+multipliers are $N(\mathfrak o_p^\times)$ times unit squares: $\Z_p^\times$ for inert $p$, and $\Z_{61}^{\times2}$ at $61$ since
+$N(a+b\sqrt{61})\equiv a^2\bmod61$. Split $p$: if $b_1O_p\bar b_2=tO_p$, comparing left orders gives $b_1O_pb_1^{-1}=O_p$ and
+comparing right orders $\bar b_2^{-1}O_p\bar b_2=O_p$, so $b_1$ and $b_2$ normalize $O_p$. The normalizer of $M_2(\Z_p)$ in
+$GL_2(\Q_p)$ is $\Q_p^\times GL_2(\Z_p)$ (a normalizing element carries $\Z_p^2$ to a lattice with the same endomorphism
+ring, hence to a scalar multiple of $\Z_p^2$); that of $O_0(3)$ is $\Q_3^\times O_0(3)^\times\langle\varpi\rangle$ (Voight~\cite{Voight},
+(23.1.4), p.~366). Since $\varpi O_0(3)=O_0(3)\varpi$ is the two-sided ideal of reduced norm $3$, $\bar\varpi=-\varpi$ and
+$\varpi^2=3$, the lattice $\varpi^{e_1}O_0(3)\bar\varpi^{e_2}$ is a scalar multiple of $O_0(3)$ exactly when $e_1+e_2$ is even. At
+$5$, $\mathcal O_{D_5}=\{x:v(\nrd x)\ge0\}$ (Voight, Proposition~13.3.4, p.~199), so
+$b_1\mathcal O_{D_5}\bar b_2=\{x:v(\nrd x)\ge v(\nrd b_1)+v(\nrd b_2)\}$, a scalar multiple of $\mathcal O_{D_5}$ exactly when
+$v(\nrd b_1)+v(\nrd b_2)$ is even. In the split rows the unit multipliers include $\nrd(O_p^\times)=\Z_p^\times$.
+In every row $\nu(K'_p)=\Z_p^\times\cap N(K_p^\times)$:
+this is \emph{condition (N)}. The single-place elements $(\varpi,1)\equiv(1,\varpi)$ and $(j,1)\equiv(1,j)$ do not stabilize
+$L_v$; they give the partial duals $\tau_3,\tau_5$.
+
+\emph{Flags.} Let $c_0$ be the class of $E_{22}=\mathrm{diag}(0,1)$ in $L_{v,2}/2L_{v,2}=\mathrm{Herm}_2(\mathbb F_4)$ and let
+$K''$ be the stabilizer of the base flag $(L_v,c_0)$. For $p\ne2$, $K''_p=K'_p(L_v)$. The isotropic vectors of
+$(\mathrm{Herm}_2(\mathbb F_4),\det)$ are the rank-one Hermitian matrices $\ell\ell^\dagger$, $0\ne\ell\in\mathbb F_4^2$; $\ell\ell^\dagger$
+depends only on the line $\mathbb F_4\ell$ because $N(\mathbb F_4^\times)=1$, so the five isotropic points are $\mathbb P^1(\mathbb F_4)$,
+and $k\in GL_2(\mathfrak o_2)$ acts by $\ell\ell^\dagger\mapsto(k\ell)(k\ell)^\dagger$. As $E_{22}=e_2e_2^\dagger$, $c_0$ belongs to
+$\ell=\mathbb F_4e_2$, whose stabilizer is $\{k:k_{12}\equiv0\bmod2\}=I$, so
+$K''_2$ is the image of $\Q_2^\times\times K_2^\times I$, $I=\{g\in GL_2(\mathfrak o_2):g_{12}\in2\mathfrak o_2\}$. Since
+$\rho(1,\mathrm{diag}(u,1))\in K''_2$ has multiplier $N(u)$ and $N(\mathfrak o_2^\times)=\Z_2^\times$, $K''$ satisfies (N).
+
+\paragraph{A.3 Isometry classes and similitude classes.} Let $K''\subset G(\hat\Q)$ be open with
+$K''_p\subset K'_p(L)$ and satisfying (N), and let $X$ be the set of $SO(V)(\hat\Q)$-translates of the base object
+(lattice or flag), assumed to be one $SO(\hat\Q)$-orbit.
+
+\begin{proposition}\label{prop:A-iso-sim}
+$SO(V)(\Q)\backslash X\to G(\Q)\backslash G(\hat\Q)/\hat\Q^\times K''$ is a bijection.
+\end{proposition}
+\begin{proof}
+Onto: let $g\in G(\hat\Q)$ and write $\nu(g)=r\,u$ with $r\in\Q_{>0}$, $u\in\hat\Z^\times$. At an inert $p$, $\nu(g)_p$ has even
+valuation, so $r$ is a local norm from $K$ at every place except possibly $61$ (at split $p$ and at $\infty$ every $r>0$ is a
+norm). By the Hasse norm theorem with one excepted place (Voight, Theorem~26.8.23, p.~438) $r=N(\lambda)$, $\lambda\in K^\times$,
+and since $r>0$ one of $\pm\lambda$ is totally positive, hence $=\nrd b_0$ for some $b_0\in B^\times$ by Hasse--Schilling
+(Voight, Main Theorem~14.7.4, p.~226; $B$ is ramified at both real places). Then $\gamma=\rho(1,b_0)\in G(\Q)$ has
+$\nu(\gamma)=r$, $u_p=\nu(g)_p/r$ is a unit local norm at every $p$, so (N) gives $k\in K''$ with $\nu(k)=u$, and $\gamma^{-1}gk^{-1}$
+has multiplier $1$. Injective: if $g'=\gamma gkz$ with $g,g'\in SO(\hat\Q)$, $\gamma\in G(\Q)$, $k\in K''$, $z=r'z_0$ ($r'\in\Q_{>0}$,
+$z_0\in\hat\Z^\times$), then $\nu(\gamma)r'^2\in\Q_{>0}\cap\hat\Z^\times=\{1\}$, so $\gamma r'\in SO(\Q)$ and $kz_0\in K''\cap SO$.
+\end{proof}
+Neither the class number of $K$ nor the unit of norm $-1$ is used here; they enter only the ideal-class descriptions
+(Theorem~\ref{thm:dictionary}) and the spinor remark.
+
+\paragraph{A.4 Similitude classes and double cosets.} Let $\tilde U\subset\hat B^\times$ be the preimage of $K''$ under
+$\hat b\mapsto\rho(1,\hat b)$ modulo scalars. Since $\rho(1,\cdot)$ induces $\hat B^\times/\hat K^\times\cong G(\hat\Q)/\hat\Q^\times$
+(A.1 at every $p$, and $\rho(\Z_p^\times\times R_p^\times)=K'_p$ at almost all $p$), it induces
+$B^\times\backslash\hat B^\times/\tilde U\cong G(\Q)\backslash G(\hat\Q)/\hat\Q^\times K''$. For the base flag,
+$\tilde U=\tilde U_{\mathrm{flag}}=\hat K^\times\hat R^\times\langle w_3,w_5\rangle$ with $w_3=(\varpi,\varpi)$ at $3$, $w_5=(j,j)$ at $5$ and
+component $K_2^\times I$ at $2$. The centre $\hat K^\times$ lies in $\tilde U$: trivial central character is part of the level.
+
+\paragraph{A.5 The flag dictionary.}
+\begin{theorem}\label{thm:A-flags}
+(1) The flags $(M,c)$, $M$ in the vertex genus, $c$ an isotropic point of $M/2M$, form one $SO(V)(\hat\Q)$-orbit. (2) For
+$\hat b\in\hat B^\times$, after left multiplication by $B^\times$ make every valuation of $N(\nrd\hat b)$ even and choose $\hat t$ with
+$\hat t^{\,2}\hat\Z=N(\nrd\hat b)\hat\Z$; then $\hat b\mapsto$ the proper class of $\rho(\hat t,\hat b)(\hat L_v,c_0)$ is well defined
+and bijective $B^\times\backslash\hat B^\times/\tilde U_{\mathrm{flag}}\to\{$proper flag classes$\}$. (3)
+$\mathrm{Stab}_{SO}(x)/\{\pm1\}\cong\Gamma_x:=(B^\times\cap\hat b\tilde U_{\mathrm{flag}}\hat b^{-1})/K^\times$, so
+$w(x)=1/|\mathrm{Stab}_{SO}(x)|=1/(2|\Gamma_x|)$. (4) $\sigma$ fixes the base flag and $\tilde U_{\mathrm{flag}}$, and orientation
+reversal corresponds to $\hat b\mapsto\sigma(\hat b)$. (5) Every correspondence ``relative position $g$'', $g\in G(\hat\Q)$ modulo
+scalars, corresponds to the double-coset operator $T_\beta$ of $\tilde U\beta\tilde U$ with $\rho(1,\beta)\equiv g$; $T_\beta$ and
+$T_{\beta^{-1}}$ are adjoint for $w$. $\Swap$ is $T_h$, $h=\left(\begin{smallmatrix}0&2\\1&0\end{smallmatrix}\right)\in B_2^\times$.
+\end{theorem}
+\begin{proof}
+(1) $\rho(1,SL_2(\mathfrak o_2))\subset SO(V_2)$ is transitive on $\mathbb P^1(\mathbb F_4)$, hence $SO(L_{v,2})$ on the five points;
+the vertex genus is one $SO(\hat\Q)$-orbit because every local lattice has an improper automorphism (Jordan splitting:
+$-1$ on a rank-one block, or the exchange of a basis of a binary block); and $\sigma$, improper, fixes $(L_v,c_0)$ by (4).
+(2) Proposition~\ref{prop:A-iso-sim} with $K''$ and A.4; a different choice of $\hat t$ or of the left factor changes the flag by an
+element of $K''$ and a proper rational similitude of positive rational multiplier, which by injectivity does not change the
+proper class. (3) The stabilizer in $G(\Q)/\Q^\times$ of the flag is the displayed group; an element has a unique lift to
+$SO$ up to sign, because its multiplier is a positive rational square class times a unit, and the scalars in $SO$ are
+$\pm1$; $-1$ fixes every point of $M/2M$. (4) In model (H) $\sigma$ is $y\mapsto y^T$, which fixes $\mathrm{Herm}_2(\mathfrak o_2)$ and
+$E_{22}$; $\sigma(I)=I$; at $3$ and $5$ the components are symmetric in the two factors; $\sigma\rho(t,b)\sigma^{-1}=\rho(t,\sigma b)$
+and $\sigma|_V$ is improper, so the opposite of the class of $\hat b$ is the class of $\sigma(\hat b)$. (5) $\rho(1,\cdot)$ is a group
+isomorphism $\hat B^\times/\hat K^\times\to G(\hat\Q)/\hat\Q^\times$ carrying $\tilde U/\hat K^\times$ onto $K''\hat\Q^\times/\hat\Q^\times$, hence the
+coset decomposition of $\tilde U\beta\tilde U$ onto that of $K''gK''\hat\Q^\times$. Adjointness: both
+$\langle T_\beta f,g\rangle$ and $\langle f,T_{\beta^{-1}}g\rangle$ equal the sum of $f(y)g(x)$ over the pairs of classes $(x,y)$ in
+relative position $\beta$, each pair weighted by the inverse order of its stabilizer (unfold over $B^\times\backslash\hat B^\times$). For $\Swap$: $M'=\rho(2,h)L_{v,2}=hL_{v,2}h^\dagger/2$
+is the $2$-neighbour of $L_{v,2}$ along $c_0$, $\rho(2,h)$ has multiplier $N(-2)/4=1$, exchanges $L_{v,2}$ and $M'$ ($h^2=2$) and
+maps the base flag to the flag at $M'$ marked towards $L_{v,2}$; $h$ normalizes $I$ ($hgh^{-1}=\left(\begin{smallmatrix}d&2c\\
+b/2&a\end{smallmatrix}\right)$).
+\end{proof}
+
+\paragraph{A.6 The operators by name.} (a) \emph{Inert $p\ne2$}, model (H), $M=\mathrm{Herm}_2(\mathfrak o_p)$. For
+$c=k\,\mathrm{diag}(p,1)$, $k\in GL_2(\mathfrak o_p)$, one has $p^{-1}cMc^\dagger=M_v+\Z_p\,v/p$ with $v=kE_{22}k^\dagger$ and
+$M_v=\{y\in M:\langle y,v\rangle\in p\Z_p\}$, $\langle\ ,\ \rangle$ the bilinear form of $q$ (for $k=1$:
+$\mathrm{diag}(p,1)\,y\,\mathrm{diag}(p,1)/p=\left(\begin{smallmatrix}px&z\\ \bar z&w/p\end{smallmatrix}\right)$ and
+$\langle y,E_{22}\rangle=x$). As $k$ runs over $GL_2(\mathfrak o_p)/(GL_2(\mathfrak o_p)\cap\mathrm{diag}(p,1)GL_2(\mathfrak o_p)\mathrm{diag}(p,1)^{-1})$,
+$v$ runs once through the $p^2+1$ isotropic points $\ell\ell^\dagger$, $\ell\in\mathbb P^1(\mathbb F_{p^2})$, of $M/pM$, and every
+$p$-neighbour of the unimodular $M$ has the form $M_v+\Z_pv/p$ for exactly one of them. So $B_p=T_{(p)}$, of degree $p^2+1$;
+$\rho(p,c)$ has unit multiplier, so no rescaling occurs. (b) \emph{Split $p\nmid15$}: the Example after
+Section~\ref{sec:operators} gives $T_P$, $T_{P'}$ (multiplier $p$, degree $p+1$) and $B_p=T_PT_{P'}$ (degree $(p+1)^2$).
+(c) \emph{$p=61$}, $\pi=\sqrt{61}$, $M=\mathrm{Herm}_2(\Z_{61}[\pi])$: $\mathrm{diag}(\pi,1)\,y\,\mathrm{diag}(\bar\pi,1)=
+\left(\begin{smallmatrix}-61x&\pi z\\ -\pi\bar z&w\end{smallmatrix}\right)$, so for $c=k\,\mathrm{diag}(\pi,1)$ the lattice
+$cMc^\dagger$ is $\{y\in M:y\bmod61M\in\mathrm{rad}+\mathbb F_{61}\bar v\}$, $v=kE_{22}k^\dagger$, where
+$\mathrm{rad}=\mathbb F_{61}\left(\begin{smallmatrix}0&\pi\\-\pi&0\end{smallmatrix}\right)$ is the radical of $q\bmod61$; these are the
+$62$ planes ``radical plus an isotropic point''. The multiplier is $N(\pi)=-61$ times a unit square, and $-1$ is a square
+modulo $61$, hence the norm of a unit; so $(cMc^\dagger,q/61)\cong(M,q)$, and globally the rescaling by
+$61=N(\varepsilon\sqrt{61})$, $\varepsilon\sqrt{61}=133+39\omega\gg0$, is a proper rational similitude. So the operator of the $62$
+lattices is $T_{(\sqrt{61})}$. (d) \emph{$3$ and $5$}: $3\,O_0(3)^\#=\varpi O_0(3)$ and $5\,\mathfrak P^{-1}=\mathfrak P$ for
+$\mathfrak P=j\mathcal O_{D_5}$, so right translation by $(\varpi,1)$, resp.\ $(j,1)$, gives the partial dual at $3$, resp.\ $5$
+(the lattice equal to $M$ away from $l$ and to $l\,M_l^\#$ at $l$, with the form $q/l$). In (a)--(d) each lattice is
+counted once and no character occurs. The single rulings and $T_{(\sqrt{61})}$ use similitudes of multiplier $p$ or
+$61$, norms of totally positive elements of $K$; their proper classes are well defined by
+Proposition~\ref{prop:A-iso-sim}.
+
+\paragraph{A.7 Checks.} With the weights of the flag data, $\sum_xw(x)=440/3$; the Eichler mass of $R$ is
+$\tfrac12\zeta_K(-1)\cdot(5-1)^2(3+1)^2=704/3$ (Eichler mass formula, Voight, Main Theorem~26.1.5, p.~420; $\zeta_K(-1)=11/6$ is computed below), and Theorem~\ref{thm:A-flags}(3) (with $h_K=1$: $\hat K^\times=K^\times\hat{\mathcal O}_K^\times$, so the
+double cosets of $\hat K^\times\hat R^\times$ are the right ideal classes of $R$ and $\Gamma_x=\mathcal O_l(I)^\times/\mathcal O_K^\times$)
+predicts $\sum_x1/|\Gamma_x|=\tfrac{704}{3}\cdot\tfrac{[GL_2(\mathfrak o_2):I]}{[\langle w_3,w_5\rangle\hat K^\times\hat R^\times:\hat K^\times\hat R^\times]}=\tfrac{704}{3}\cdot\tfrac54$,
+i.e.\ $\sum_xw(x)=\tfrac12\sum_x1/|\Gamma_x|=440/3$; here $\zeta_K(-1)=\zeta(-1)L(-1,\chi_{61})=B_{2,\chi_{61}}/24=44/24$. The lattice involution
+$\iota$ fixes $128$ flag classes, and all operators of Section~\ref{sec:operators} are $w$-self-adjoint. (The sum
+$440/3$, the count $128$ and the self-adjointness are checked exactly by the programs of the package.)
+
+\paragraph{A.8 The vertex, edge and odd levels.} The proofs of A.3--A.5 use three properties of the level: $K''$ is the
+full stabilizer in $G(\hat\Q)$ of a base object $x_0$ whose $SO(V)(\hat\Q)$-translates are all the objects considered; $K''$
+satisfies (N); and $K''$ contains the unit scalars. They also use, for the orientation statement, that $\sigma$ fixes $x_0$
+and preserves $K''$. Away from $2$ the three levels below have the components of the flag level. At $2$, in the coordinate
+$c$ of A.2, they are as follows.
+
+\emph{Vertices.} $x_0=L_v$; $K''_2$ is the image of $\Q_2^\times\times K_2^\times GL_2(\mathfrak o_2)$ (table of A.2). The genus
+is one $SO(\hat\Q)$-orbit (proof of Theorem~\ref{thm:A-flags}(1)).
+
+\emph{Edges.} $x_0$ is the edge lattice $E_0=L_v+M'$, $M'=\rho(2,h)L_v$, with the form $2q$. It determines the pair
+$\{L_v,M'\}$ and is determined by it: locally at $2$,
+$E_{0,2}=\left\{\left(\begin{smallmatrix}a&z\\ \bar z&b\end{smallmatrix}\right):a\in\Z_2,\ b\in\tfrac12\Z_2,\ z\in\mathfrak o_2\right\}$,
+and its only sublattices of index $2$ on which $q$ is integral are $L_{v,2}$ ($b\in\Z_2$) and $M'_2$ ($a\in2\Z_2$).
+$K''_2$ is the image of $K_2^\times(I\sqcup Ih)$, since $\rho(2,h)$ exchanges $L_{v,2}$ and $M'_2$ and normalizes the
+flag stabilizer. Edges form one $SO(\hat\Q)$-orbit because flags do.
+
+\emph{Odd objects.} These are the pairs $(E,F)$, $E$ an edge lattice and $F\supset E$ an odd integral lattice of index
+$2$ for $2q$. With the bilinear form of $2q$,
+$E_{0,2}^\#/E_{0,2}=\left\{\left(\begin{smallmatrix}0&\zeta/2\\ \bar\zeta/2&0\end{smallmatrix}\right)\right\}\cong\mathfrak o_2/2\mathfrak o_2=\mathbb F_4$,
+and each $\zeta\ne0$ gives an odd integral overlattice $F_\zeta$. An element $c\in I$ acts by $\zeta\mapsto c_{11}\bar c_{22}\zeta$;
+$\rho(2,h)$ and $\sigma$ act by $\zeta\mapsto\bar\zeta=\zeta^{-1}$. The base object is $(E_0,F_1)$, the base point $z_0=1$.
+Its stabilizer is the image of $K_2^\times(I^+\sqcup I^+h)$, $I^+=\{c\in I:c_{11}\equiv c_{22}\equiv1\}$; note that
+$K_2^\times I^+=K_2^\times\{c\in I:c_{11}\equiv c_{22}\}$. The element $\mathrm{diag}(a,a^{-1})\in SL_2(\mathfrak o_2)\cap I$ acts by
+$\zeta\mapsto a^2\zeta$, and $a^2$ runs over $\mathbb F_4^\times$, so the odd objects form one $SO(\hat\Q)$-orbit.
+
+\emph{Condition (N) and scalars.} The vertex and edge compacts contain the flag compact. At the odd level
+$\mathrm{diag}(1+2z,1)\in I^+$ has multiplier $N(1+2z)$, and $N(1+2\mathfrak o_2)=1+2\Z_2=\Z_2^\times$ because $K_2/\Q_2$ is
+unramified. Unit scalars fix every object, and $-1$ fixes every object, so Theorem~\ref{thm:A-flags}(2), (3) and~(5)
+hold verbatim at the three levels.
+
+\emph{Orientation.} $\sigma$ fixes $L_v$, $M'$ (the entries of $h$ are rational) and $F_1$, and it preserves the three
+compacts, since it acts on $c$ by conjugating the entries. So Theorem~\ref{thm:A-flags}(4) holds at every level. With
+$F_\omega$ or $F_{\omega^2}$ as base point it would fail, because $\sigma$ exchanges them: $\iota$ would then correspond to
+$\hat b\mapsto\sigma(\hat b)$ followed by a translation by an element of $I/I^+$.
+
+\emph{Masses.} By Theorem~\ref{thm:A-flags}(3) and the indices $[\tilde U_{\mathrm{vertex}}:\hat K^\times\hat R^\times]=4$,
+$[GL_2(\mathfrak o_2):I]=5$, $[I\sqcup Ih:I]=2$ and $[I:\mathfrak o_2^\times I^+]=3$, the predicted sums $\sum_x w(x)$ are
+$\tfrac{88}{3}$, $\tfrac{440}{3}$, $\tfrac{220}{3}$ and $220$ at the vertex, flag, edge and odd levels. The first two
+are checked on the data (\texttt{replay/\allowbreak replay\_genus\_mass.py}; at the vertex level
+$\sum_xw(x)=2\sum_j1/|O(L_j)|$). The proper classes number $76$ and $320$ (data) and $168$ (the $\Swap$-orbits of the $320$
+flag classes); the odd classes are not part of the package.
+
+\emph{Pull-backs.} $\tilde U_{\mathrm{flag}}\subset\tilde U_{\mathrm{vertex}}$ and $\tilde U_{\mathrm{flag}}\subset\tilde U_{\mathrm{edge}}$; all
+three are $\sigma$-stable and agree away from $2$. So the projections of double cosets are onto, the pull-backs of
+functions are injective, and they commute with $\iota$ and with the operators at the good primes.

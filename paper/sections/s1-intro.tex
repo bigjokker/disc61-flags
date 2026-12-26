@@ -1,0 +1,120 @@
+\section{Introduction and results}\label{sec:intro}
+
+Throughout, $K=\Q(\sqrt{61})$; its discriminant is $61$, and ``discriminant $61$'' in the title refers to this field.
+It is not the determinant of any of the integral Gram matrices below, which is $13{,}725=15^2\cdot61$ for the vertex
+lattices and $54{,}900$ for the edge lattices. Section~\ref{sec:data} recalls a positive definite quaternary quadratic
+space $V$ over $\Q$ built from $K$ and the quaternion algebra $D=(-2,-5)_\Q$, a genus of lattices in $V$ with $76$
+proper classes (the \emph{vertices}), and the $320$ proper classes of \emph{flags}: a vertex lattice $M$ together with
+one of the five isotropic points of $M/2M$. Two commuting involutions act on flag classes: $\Swap$ passes to the other
+end of the edge determined by the mark, and the orientation involution $\iota$ sends a proper class to the opposite one.
+
+Let $S$ be the space of rational functions on the $320$ flag classes that are odd under $\Swap$, let $E\subset S$ be
+the span of the differences $f(\text{first end})-f(\text{second end})$ of functions $f$ on vertices, and let $N$ be
+the orthogonal complement of $E$ in $S$ for the natural weights $w$ (Section~\ref{sec:data}). The operators used below
+are integer matrices on $\Q^{320}$: the neighbour operators $B_7,B_{11}$, the operator $T_{61}$, the partial duals
+$\tau_3,\tau_5$, and at each split prime $p\in\{13,19,41,47\}$ two \emph{ruling operators} $T(P),T(P')$, one for each
+family of isotropic planes modulo $p$. Put $\Phi(p)=T(P)-T(P')$ and $R_p=T(P)+T(P')$.
+
+\begin{mainthm}[finite intertwiner]\label{thm:A}
+Let the operators be the supplied integer matrices (Section~\ref{sec:data}). Then $\dim S=152$, $\dim E=75$,
+$\dim N=77$, and $\iota$ splits $N=N^+\oplus N^-$ with $\dim N^+=39$, $\dim N^-=38$. For
+$\Delta=\Phi(13)+3\Phi(19)+9\Phi(41)$, with restrictions $\Delta_\pm\colon N^\pm\to N^\mp$:
+\begin{enumerate}
+\item $\rank\Delta_+=\rank\Delta_-=38$; so $\Delta_-$ is injective and $L=\ker\Delta_+$ is a line, defined over $\Q$;
+\item $\Delta_-(N^-)$ is the weighted orthogonal complement of $L$ in $N^+$;
+\item every operator $T$ that preserves $N$ and commutes with $\iota$ and with $\Delta$ satisfies
+$T|_{N^+}=\Delta_-\,(T|_{N^-})\,\Delta_-^{-1}\oplus T|_L$; this applies to $B_7$, $B_{11}$, $T_{61}$, $\tau_3$, $\tau_5$
+and $R_{13},R_{19},R_{41},R_{47}$;
+\item if $\Phi(q)$ preserves $N$, anticommutes with $\iota$ and commutes with $\Delta$, then $\Phi(q)L=0$; this applies to
+$q=47$;
+\item on $L$: $B_7=2$, $B_{11}=-22$, $T_{61}=-10$, $\tau_3=\tau_5=-1$, and both rulings act by $2,-4,-6,0$ at
+$13,19,41,47$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[the measured line]\label{thm:B}
+The space $E_0=\{f\in\Q^{320}: B_7f=2f,\ B_{11}f=-22f\}$ is a line. It lies in $N^+$, so $\Swap=-1$ and $\iota=+1$ on
+it, and $E_0=L$.
+\end{mainthm}
+
+\paragraph{A reader's route through the finite part.} Four facts carry Theorems~\ref{thm:A} and~\ref{thm:B}; each can
+be checked by hand or with a few lines of code.
+\begin{enumerate}
+\item \emph{The $39/38$ split} (Proposition~\ref{prop:dims}). The fixed-point counts $16$, $128$, $40$ of $\Swap$, $\iota$
+and $\Swap\,\iota$ on the $320$ flags and the connectedness of the graph on the $76$ proper vertex classes give
+$\dim N^+=39$ and $\dim N^-=38$. So every map $N^+\to N^-$ has a nonzero kernel before any prime is used.
+\item \emph{One $76\times76$ minor} (Theorem~\ref{thm:A}(1)). In integral coordinates on $N\cong S/E$ the map $\Delta$ is
+an integer $77\times77$ matrix, one of whose $76\times76$ minors is $\equiv6\pmod{13}$. With the split this forces
+$\rank\Delta_+=\rank\Delta_-=38$, so $L=\ker\Delta_+$ is a line.
+\item \emph{A line in all $320$ dimensions} (Theorem~\ref{thm:B}). The integer matrix $(B_7-2)+2(B_{11}+22)$ has rank
+$319$ on $\Q^{320}$, and an explicit integer vector lies in its kernel. So $E_0=\{B_7=2,\ B_{11}=-22\}$ is a line; it lies
+in $N^+$, so $\iota=+1$ on it, and in $\ker\Delta$, so it equals $L$.
+\item \emph{What commutes, and where.} The identities of Lemma~\ref{lem:identities} (commutation with $\Swap$,
+$w$-self-adjointness, commutation or anticommutation with $\iota$, pairwise commutation) hold as identities of
+$320\times320$ matrices on all of $\Q^{320}$. The intertwining statements of Theorem~\ref{thm:A}(3)--(5) are statements
+on $N$; the quick check verifies the commutations they need on $S/E\cong N$, and Proposition~\ref{prop:flag-kernel}
+uses the identities on all of $\Q^{320}$.
+\end{enumerate}
+Part~\ref{part:finite} (Sections~\ref{sec:data}--\ref{sec:construction}) consists of such finite statements and their
+proofs. Part~\ref{part:arith} (Sections~\ref{sec:dictionary}--\ref{sec:periods}) interprets them under the imported
+theorems named in Table~\ref{tab:deps}; nothing in Part~\ref{part:finite} uses Part~\ref{part:arith}.
+Part~\ref{part:old} (Sections~\ref{sec:old} and~\ref{sec:single}) treats the remaining $76$ dimensions of $N$.
+
+Theorems~\ref{thm:A} and~\ref{thm:B} are statements about explicit matrices; their proofs (Sections~\ref{sec:theoremA}
+and~\ref{sec:line}) are written deductions from exact computations that a reader can repeat with the programs of the
+package. Section~\ref{sec:construction} explains how the matrices arise from the lattices and how to rebuild every one
+of them from the $73$ Gram matrices in the package.
+
+The two further results are interpretations. They are stated separately because they depend on imported theorems.
+
+\begin{mainthm}[the name of the line; Proposition~\ref{prop:thirtya}]\label{thm:C}
+Assume the class--double-coset dictionary at the flag level (Theorem~\ref{thm:dictionary}, proved in
+Appendix~\ref{app:dictionary}) and the imported results listed in Section~\ref{sec:thirtya}. Then $L$ is the space of
+vectors fixed by the flag level in the automorphic representation of $B^\times(\A_K)$, $B=D\otimes_\Q K$, whose
+Jacquet--Langlands transfer is the base change to $K$ of the elliptic curve $30a$.
+\end{mainthm}
+
+\begin{mainthm}[a prediction of the sign; Theorem~\ref{thm:P} and Corollary~\ref{cor:signs}]\label{thm:D}
+For an automorphic representation $\Pi$ of $B^\times(\A_K)$ with trivial central character and $\Pi^\sigma\cong\Pi$, occurring once in the automorphic forms, whose
+components at the two places over $5$ are one-dimensional, the involution $\varphi\mapsto\varphi\circ\sigma$ is a
+product of explicit local involutions (under named imports, Section~\ref{sec:periods}). At the vertex, edge, odd and flag
+levels the hypothesis at $5$ holds automatically, and the product formula predicts orientation $+1$ on the base change
+of $15a$, $-1$ on the two-dimensional base change of $20a$ at the odd level (for $20a$ the existence of $\Pi$ and its multiplicity one are assumed), and $+1$ on the base change of $30a$ at the
+flag level. The signs $+1$ for $15a$ (vertex, edge and flag levels) and $30a$ also follow without the period theorem from
+the dictionary and a finite statement: the common kernel of $\Phi(13),\Phi(19),\Phi(41)$ on all $320$ flag functions has
+dimension $128$, the number of flags fixed by $\iota$, and $\iota=+1$ on it (Proposition~\ref{prop:flag-kernel},
+Corollary~\ref{cor:flag-kernel}).
+\end{mainthm}
+
+\paragraph{Three steps kept apart.} The sign $+1$ on $L$ is \emph{measured}: it is the eigenvalue of the native $\iota$
+on the line $E_0$ (Theorem~\ref{thm:B}). That this line carries the name $30a$ is a separate step
+(Theorem~\ref{thm:C}). That the sign $+1$ is \emph{predicted} by a product of local signs is a third step
+(Theorem~\ref{thm:D}), logically independent of the measurement.
+
+\paragraph{Dependencies.} Table~\ref{tab:deps} lists what each result uses and what remains if an input is withdrawn.
+Appendix~\ref{app:claims} lists every significant assertion with an identifier \claim{C01}--\claim{C26}, its exact
+domain, its inputs, the place of its proof, the independent reading or test it received and its scope.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{>{\raggedright}p{3.2cm}>{\raggedright}p{5.2cm}p{5.6cm}}
+\toprule
+Result & Uses & If the input is withdrawn\\
+\midrule
+Theorems~\ref{thm:A}, \ref{thm:B} & the supplied matrices and exact arithmetic & nothing else is used\\
+Section~\ref{sec:construction} & the $73$ Gram matrices and the printed conventions & without it, Theorems~\ref{thm:A} and~\ref{thm:B} are statements about the supplied matrices\\
+Theorem~\ref{thm:dictionary} & Roberts' exact sequence, the Hasse norm theorem, Hasse--Schilling (Appendix~\ref{app:dictionary}) & Theorems~\ref{thm:A}, \ref{thm:B} and the measured sign stand; the name $30a$ and the prediction lose their link to the lattices\\
+Theorem~\ref{thm:C} & the dictionary; strong approximation for $B^1$; Jacquet--Langlands (Thm.~14.4, 15.1); Langlands' base change; Casselman's newform theory; Atkin--Lehner; $\dim S_2(\Gamma_0(30))^{\mathrm{new}}=1$ & the name $30a$ goes; the agreement of the fifteen values with $30a$ remains a numerical agreement at the computed primes\\
+Theorem~\ref{thm:D} & the dictionary; Jacquet--Lai; Flicker; Langlands; Jacquet--Langlands; strong approximation; hypothesis (M), verified for $15a$, $30a$ & the prediction goes; the measurement stands\\
+Proposition~\ref{prop:flag-kernel} & the supplied matrices and exact arithmetic & nothing else is used\\
+Corollary~\ref{cor:flag-kernel} & the dictionary; the split-place property of base change & the signs of $15a$, $30a$ return to Theorem~\ref{thm:D}\\
+Sections~\ref{sec:old}--\ref{sec:single} & the maps at $3$ (two constructions) and exact arithmetic & see the hypotheses H1--H4 and S1 stated there\\
+\bottomrule
+\end{tabular}
+\caption{Dependencies of the main results.}\label{tab:deps}
+\end{table}
+
+\paragraph{The rest of the paper.} Sections~\ref{sec:old} and~\ref{sec:single} concern the remaining $76$ dimensions of
+$N$: two maps from the $46$ flags of a conductor-$5$ level account for three doubled systems, the squared ruling
+differences agree on both copies at every good split prime, and a square-class statement holds on the single-copy
+factors. The count is $77=1+2\cdot32+3\cdot4$. Section~\ref{sec:repro} describes the checks: a quick check (seconds),
+a full replay (minutes) with controls that must fail, and the rebuild of the matrices from the Gram data.

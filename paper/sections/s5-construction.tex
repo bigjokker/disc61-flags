@@ -1,0 +1,59 @@
+\section{Where the matrices come from}\label{sec:construction}
+
+Theorems~\ref{thm:A} and~\ref{thm:B} concern the supplied matrices. This section says what they are and how a reader can
+regenerate or authenticate them. \claim{C12}
+
+\paragraph{The correspondences.} For a vertex lattice $M$ and a prime $p$, the operators count lattices in a fixed relative
+position to $M$, with the mark transported: $B_p$ ($p$ inert in $K$) counts the $p^2+1$ lattices $M'$ with $M/(M\cap M')$
+and $M'/(M\cap M')$ cyclic of order $p$ (Kneser neighbours); at a split $p\nmid15$ each of the $2(p+1)$ maximal isotropic
+planes $W$ of $M/pM$ gives the lattice $pM+\tilde W$ with the form divided by $p$, and $T(P)$, $T(P')$ collect the planes
+with $\lambda(W)=-1$ and $+1$ (Section~\ref{sec:operators}); $T_{61}$ counts the $62$ sublattices of index $61$ with the
+form divided by $61$; $\tau_3$ and $\tau_5$ are the partial duals at $3$ and $5$. The mark $c\in M/2M$ is carried along by
+the explicit isometry to the representative of the target class (a scaling by an odd integer does not change $c$), and
+the orientation of the image is the sign of the determinant of that isometry. $\Swap$ is the $2$-neighbour of $M$ along
+$c$, marked towards $M$.
+
+\paragraph{Two implementations.} The matrices in the package come from two independent implementations, I and II,
+in a computer algebra system: the rulings at $13$, $19$, $41$ from I (\texttt{OPS13}, \texttt{OPS19},
+\texttt{OPS41\_LIGHT}) and again from II using hyperbolic frames (\texttt{PLACE13}, \texttt{PLACE19}, \texttt{PLACE41});
+the rulings at $47$ from II (\texttt{PLACE47}) and again by the point/plane algorithm of I (\texttt{INDEPENDENT47},
+$5{,}760$ plane transports); $\tau_3,\tau_5$ from II (\texttt{PLACE3}, \texttt{PLACE5}) and again from I
+(\texttt{MAPS\_R179}); the maps $\alpha,\beta$ of Section~\ref{sec:old} from I and again from II. The two agree entry by
+entry (replay \texttt{replay\_places.py}, checks \texttt{P1}--\texttt{P4}; for the maps at $3$, Section~\ref{sec:old}).
+
+\paragraph{A rebuild from the Gram matrices.} The folder \texttt{regen/} contains a third implementation in the Python
+standard library (own LLL reduction, short vectors and isometry search). Its only lattice inputs are the $60$ Gram
+matrices of \texttt{ENDPOINTS.json} and the $13$ of \texttt{FLAGS5.json} (conductor $5$). It rebuilds the flag classes,
+the weights, $\Swap$, $\iota$ and every operator matrix of the package, including the per-plane transports at
+$13,19,41,47$ and the maps $\alpha,\beta$ of Section~\ref{sec:old}, and compares them with the supplied files entry by entry
+($77$ comparisons, all equal). A second program in \texttt{regen/}, sharing no code with the rebuild, certifies each local
+step from a witness record without any search: for a witness $(i,\text{key},j,C,\text{marks})$ it checks
+$C^{T}G_jC=mG_i$, recovers the sublattice or plane from $C$, checks that it is of the stated kind (ruling plane with its
+label $\lambda$, Kneser neighbour, index-$61$ sublattice, partial dual, overlattice or sublattice at $3$), that each occurs
+once per class, that the marks are $Cv\bmod2$ and that the orientation is the sign of $\det C$. \claim{C24}
+
+\paragraph{What this does and does not show.} The rebuild shows that the supplied matrices are the operators of the
+lattices with these Gram matrices and these conventions. It does not show that the $60$ classes are the whole genus;
+for that the package checks the mass (\texttt{replay/\allowbreak replay\_genus\_mass.py}, check \texttt{M3}): $\sum_j1/|O(L_j)|=44/3$ for the vertex classes, and at the flag level
+$\sum_xw(x)=440/3=\tfrac12\cdot\tfrac54\cdot\tfrac{704}{3}$, where $704/3=\tfrac12\zeta_K(-1)(5-1)^2(3+1)^2$ is the Eichler mass
+of the order $R$, $\zeta_K(-1)=11/6$, and the factor $\tfrac12$ comes from $w(x)=1/(2|\Gamma_x|)$
+(Theorem~\ref{thm:dictionary}(2); Appendix~\ref{app:dictionary}, A.7). Nor does it rebuild the calibration of the label at $13$
+against ideals; only the sign of $\Phi(13)$ depends on it, and Remark~\ref{rem:labels} shows that no conclusion of
+Theorem~\ref{thm:A} does.
+
+\begin{example}[one ruling step at $13$]\label{ex:ruling}
+Class $0$ has Gram matrix $G_0=\left(\begin{smallmatrix}2&0&0&-1\\0&4&1&0\\0&1&4&0\\-1&0&0&458\end{smallmatrix}\right)$
+(determinant $13{,}725$), with $B(x,y)=x^TG_0y$. The vectors $e_1=(0,2,12,8)$ and $e_2=(10,1,9,0)$ satisfy
+$B(e_i,e_j)\equiv0\pmod{13}$, so they span a maximal isotropic plane $W$ of $L/13L$. With $f_1=(0,2,0,0)$ and
+$f_2=(2,6,0,0)$ one has $B(e_i,f_j)\equiv\delta_{ij}\pmod{13}$ and $\det(e_1,e_2,f_1,f_2)\equiv2$, so
+$\lambda(W)=2\cdot15\cdot3=90\equiv-1\pmod{13}$: the plane $W$ contributes to $T(P)$. The matrix
+\[
+C=\begin{pmatrix}2&1&2&0\\1&3&0&-4\\1&-1&-1&5\\0&0&0&13\end{pmatrix},\qquad
+G_{10}=\begin{pmatrix}6&-3&-3&0\\-3&6&2&1\\-3&2&16&-6\\0&1&-6&38\end{pmatrix},
+\]
+satisfies $C^TG_{10}C=13\,G_0$ and $\det C=-169$. The lattice $13C^{-1}\Z^4$ is $13L+\tilde W$, so $x\mapsto Cx/13$ is an
+isometry from $(13L+\tilde W,q/13)$ onto $L_{10}$ of determinant $-1$: the image flag has the opposite orientation, and as
+class $10$ has an improper automorphism it is a flag $(10,+1,r)$. Marks are carried by $v\mapsto Cv\bmod2$; the five
+marks $0,1,2,3,4$ of class $0$ go to the marks $0,3,4,2,1$ of class $10$. Every number here can be checked by hand; the
+record is one of the $28$ witnesses of class $0$ written by \texttt{regen/rebuild.py}.
+\end{example}

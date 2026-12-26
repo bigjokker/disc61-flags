@@ -1,0 +1,34 @@
+{
+ "classes": [
+  60,
+  13
+ ],
+ "source_flags": 320,
+ "target_flags": 46,
+ "overlattices": 120,
+ "sublattices": 120,
+ "native_rows_matched": [
+  320,
+  320
+ ],
+ "ranks": [
+  46,
+  46,
+  91
+ ],
+ "low_operator_keys": [
+  "B11",
+  "B13",
+  "B19",
+  "B3",
+  "B7",
+  "T61",
+  "TP13",
+  "TP19",
+  "TP3",
+  "TPp13",
+  "TPp19",
+  "TPp3",
+  "tau5"
+ ]
+}

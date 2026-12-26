@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\emergencystretch=3em
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\hypersetup{pdftitle={An exceptional line in the Hecke action on lattice flags of discriminant 61},
+  pdfauthor={bigjokker}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Swap}{\operatorname{Swap}}
+\newcommand{\nrd}{\operatorname{nrd}}
+\newcommand{\GSO}{\mathrm{GSO}}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\claim}[1]{\texttt{[#1]}}
+\newcommand{\status}[1]{\par\smallskip\noindent\emph{Status.} #1\par\smallskip}
+
+\title{An exceptional line in the Hecke action\\ on lattice flags of discriminant $61$}
+\author{bigjokker}
+\date{Version 1.0.0, 26 December 2026}
+
+\begin{document}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\maketitle
+
+\begin{abstract}
+Let $K=\Q(\sqrt{61})$, the real quadratic field of discriminant $61$. A genus of positive definite quaternary lattices
+attached to $K$ has $320$ proper classes of \emph{flags}: a lattice together with an isotropic point modulo $2$. The
+functions on these classes that are odd under exchange of the two ends of a flag, modulo the functions pulled back from
+the ends, form a $77$-dimensional space $N$, which the orientation involution splits as $39+38$. We prove by an exact
+finite computation, which a reader can check without automorphic theory, that the single rational map
+$\Delta=\Phi(13)+3\Phi(19)+9\Phi(41)$, built from differences of the two ruling operators at three split primes, carries
+the $38$-dimensional part isomorphically onto the orthogonal complement of a rational line $L$ in the $39$-dimensional
+part and intertwines the computed orientation-preserving operators; on $L$ the orientation acts by $+1$, and $L$ is the
+joint eigenline $\{B_7=2,\ B_{11}=-22\}$ in all $320$ flag functions. The finite statements are certified by a
+standard-library check that runs in seconds and by a full replay; the operator matrices themselves can be rebuilt from
+$73$ Gram matrices. Separately, and under named imported theorems, we identify $L$ with the base change of the elliptic
+curve $30a$ and explain its sign by a period argument of Jacquet--Lai type stated with a hypothesis at the places over
+$5$, which holds at the levels used here. A dependency map records which conclusions survive if an import or an
+identification is withdrawn. The old part at $3$ and the single-copy factors are treated in the last sections.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/s1-intro}
+\part{Finite results}\label{part:finite}
+\input{sections/s2-data}
+\input{sections/s3-theoremA}
+\input{sections/s4-line}
+\input{sections/s5-construction}
+\part{Arithmetic interpretation under named imports}\label{part:arith}
+\input{sections/s6-dictionary}
+\input{sections/s7-thirtya}
+\input{sections/s8-periods}
+\part{The old part and the single-copy factors}\label{part:old}
+\input{sections/s9-old}
+\input{sections/s10-single}
+\part*{Reproducibility, credits and appendices}
+\addcontentsline{toc}{part}{Reproducibility, credits and appendices}
+\input{sections/s11-repro}
+\input{sections/s12-credits}
+\appendix
+\input{sections/appA-dictionary}
+\input{sections/appB-claims}
+\input{sections/references}
+\end{document}

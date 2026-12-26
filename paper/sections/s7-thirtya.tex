@@ -1,0 +1,129 @@
+\section{Interpretation II: the name of the line}\label{sec:thirtya}
+
+Let $\pi_{30a}$ be the automorphic representation of $GL_2(\A_\Q)$ attached to the elliptic curve $30a$. Since $30a$ has
+multiplicative reduction, $\pi_{30a}$ is not dihedral for $K$, and its base change $\BC(\pi_{30a})$ to $K$ is cuspidal. The
+following proposition proves Theorem~\ref{thm:C}. It does not use the existence direction of the global
+Jacquet--Langlands correspondence. \claim{C14}
+
+
+\begin{proposition}\label{prop:thirtya}
+Assume Theorem~\ref{thm:A-flags}. Then $L=\Pi^{\tilde U_{\mathrm{flag}}}$, where $\Pi$ is the automorphic representation of
+$B^\times(\A_K)$ with $JL(\Pi)=\BC(\pi_{30a})$.
+\end{proposition}
+\begin{proof}
+(i) \emph{One constituent.} Call a prime good if it is not $2$, $3$ or $5$; at a good prime the component of
+$\tilde U_{\mathrm{flag}}$ is a maximal compact subgroup modulo the centre. The operators of
+Theorem~\ref{thm:dictionary}(4) at good primes generate a commutative algebra $\mathcal H$ (each local spherical Hecke
+algebra is commutative by Gelfand's argument with the transpose involution, and operators at different primes commute).
+Every element of $\mathcal H$ commutes with $B_7$ and $B_{11}$, so it preserves their joint eigenspace $E_0$, which is the
+line $L$ (Theorem~\ref{thm:B}); hence $\mathcal H$ acts on $L$ by a character $\lambda$. Decompose the automorphic forms on
+$B^\times(\A_K)$ with trivial central character that are right invariant under $B_\infty^\times$ as a direct sum of
+irreducible subrepresentations $\Pi'$, with multiplicities. At a good prime a summand with $\Pi'^{\,\tilde U_{\mathrm{flag}}}\ne0$
+has a one-dimensional spherical space, on which $\mathcal H$ acts by a character, so the $\lambda$-eigenspace of $\mathcal H$
+on the $\tilde U_{\mathrm{flag}}$-fixed forms is the sum of the $\Pi'^{\,\tilde U_{\mathrm{flag}}}$ over the summands with
+character $\lambda$. It lies in $E_0$, because $B_7,B_{11}\in\mathcal H$, and $\dim E_0=1$. So exactly one summand $\Pi_L$ has
+character $\lambda$ and a nonzero fixed vector, and $\Pi_L^{\tilde U_{\mathrm{flag}}}=L$. No multiplicity-one theorem is
+used: a second copy would make this eigenspace at least two-dimensional.
+
+(ii) \emph{$\sigma$-invariance.} $A\varphi=\varphi\circ\sigma$ acts on $\tilde U_{\mathrm{flag}}$-fixed functions as $\iota$
+(Theorem~\ref{thm:A-flags}(4)), and $\iota L=L$ because $\iota$ commutes with $B_7$ and $B_{11}$ and $L=E_0$ (the sign of $\iota$ on $L$ is not used). So $A(\Pi_L)$ is an irreducible invariant subspace
+containing $L$. Two irreducible invariant subspaces with a common nonzero vector coincide, hence $A(\Pi_L)=\Pi_L$, and $A$
+intertwines $\Pi_L$ with $\Pi_L\circ\sigma$: $\Pi_L^\sigma\cong\Pi_L$.
+
+(iii) \emph{Transfer.} $\Pi_L$ is not one-dimensional. A one-dimensional automorphic representation is $\chi\circ\nrd$;
+if it has a vector fixed by $K_2^\times I$, that vector is fixed by $K_2^\times GL_2(\mathfrak o_2)$, because
+$\nrd(I)=\nrd(GL_2(\mathfrak o_2))=\mathfrak o_2^\times$. Its flag vectors are then pulled back from vertex functions by the
+first end, and a $\Swap$-odd such vector $f$ equals $\tfrac12(f-\Swap f)\in E$, while $0\ne L\perp_wE$.
+Hence $\Pi_{L,v}$ is infinite-dimensional at every place $v$ where $B$ splits. Otherwise every vector of $\Pi_L$ would be
+right invariant under $B^1_v=SL_2(K_v)$ and under $B_\infty^1$, hence under all of $B^1(\A_K)$, by strong approximation for
+$B^1$ (Voight~\cite{Voight}, Main Theorem~28.5.3, p.~473, with $S=\{v,\infty_1,\infty_2\}$: $B$ is $S$-indefinite because
+$v$ is unramified in $B$) together with the normality of $B^1(\A_K)$ in $B^\times(\A_K)$. Then $\Pi_L$ would factor
+through $\nrd$ and be one-dimensional.
+By Jacquet--Langlands~\cite{JL70}, Theorem~14.4, whose hypothesis is this infinite-dimensionality at the places where $B$
+splits, $\pi_L=\bigotimes_v\pi(\Pi_{L,v})$ is a cuspidal automorphic representation of $GL_2(\A_K)$. Here $\pi(\cdot)$ is
+the identity where $B$ splits and the local correspondence of \cite{JL70} at the four places where $B$ ramifies (\S4 and
+Theorem~15.1 at the places over $5$, \S5 at the real places). The local correspondence is characterized by local
+$L$- and $\varepsilon$-factors, so it commutes with transport of structure by $\sigma$, and $\pi_L^\sigma\cong\pi_L$ place by
+place.
+
+(iv) \emph{Descent.} By Langlands~\cite{Langlands}, Chapter~2, property~B) (p.~13; proved in \S11, p.~143), $\pi_L$ is
+the lifting $\BC(\pi')$ of an automorphic representation $\pi'$ of $GL_2(\A_\Q)$. A global lifting is a local lifting at
+every place (p.~13). $\pi'$ is cuspidal, because the lifting of a non-cuspidal representation is a constituent of an
+induced representation (p.~143). By property~C) (p.~13), $\pi'$ is unique up to $\pi'\otimes\chi_{61}$, and by
+property~E) $\omega_{\pi'}\circ N_{K/\Q}=\omega_{\pi_L}=1$, so $\omega_{\pi'}\in\{1,\chi_{61}\}$.
+
+(v) \emph{Local types.} $\dim\Pi_L^{\tilde U_{\mathrm{flag}}}=1=\prod_v\dim\Pi_{L,v}^{U_v}$, so every local fixed space
+is a line. We use Casselman's theorem~\cite{Casselman}. Let $\rho$ be a generic representation of $GL_2$ of a
+$p$-adic field with trivial central character. The vectors fixed by $\Gamma_0(\mathfrak p^n)$ form a line for $n=c(\rho)$
+(Theorem~1, p.~302), and a space of dimension $n-c(\rho)+1$ for $n\ge c(\rho)$ (corollary on p.~306). The conductor
+exponent $c(\rho)$ is even for a principal series, $1$ for $\St\otimes\mu$ with $\mu$ unramified, and at least $2$
+otherwise (pp.~304--306). So a nonzero Iwahori-fixed vector occurs exactly for the unramified principal series, where
+it spans a plane, and for the $\St\otimes\mu$ with $\mu$ unramified and $\mu^2=1$, where it spans a line.
+
+\emph{At $2$:} $\pi_{L,2}$ is generic, being a component of a cuspidal representation, has trivial central character and
+has an $I$-fixed line. So $\pi_{L,2}=\St\otimes\mu$ with $\mu$ unramified and $\mu^2=1$. The element $h$ acts on its
+$I$-line by $-\mu(2)$ (\cite{JL70}, Lemma~15.7, conjugated by $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$),
+and $\Swap=-1$ on $L\subset S$, so $\mu=1$. By Langlands~\cite{Langlands}, Lemma~7.6 (p.~64), $\St$ of $GL_2(\Q_2)$ lifts to
+$\St$ of $GL_2(K_2)$. By property~c) of local lifting (p.~10), any other representation with the same lifting is
+$\omega\otimes\St$ with $\omega$ a character of $\Q_2^\times/N(K_2^\times)$. So $\pi'_2\in\{\St,\St\otimes\eta_2\}$ has
+conductor exponent $1$ and trivial central character. As $\chi_{61,2}=\eta_2\ne1$, $\omega_{\pi'}=1$.
+
+\emph{At $3$ (split):} $\Pi_{L,3}=\pi'_3\boxtimes\pi'_3$ has a line fixed by $(O_0(3)^\times)^2\langle(\varpi,\varpi)\rangle$,
+so $\pi'_3$ has an Iwahori-fixed vector. If $\pi'_3$ were unramified, then
+$\pi'^{\,I}_3=\langle v_0,\pi'(\varpi)v_0\rangle$, with $\pi'(\varpi)$ of eigenvalues $+1,-1$, and the
+$(\varpi,\varpi)$-fixed part of $\pi'^{\,I}_3\otimes\pi'^{\,I}_3$ would be a plane. So $\pi'_3=\St\otimes\mu_3$, of
+conductor exponent $1$.
+
+\emph{At $5$ (split):} $\Pi_{L,5}$ is fixed by $\mathcal O_{D_5}^\times\times\mathcal O_{D_5}^\times$, so each factor is a
+character $\mu_5\circ\nrd$ with $\mu_5$ unramified. Hence $\pi'_5=\pi(\mu_5\circ\nrd)=\St\otimes\mu_5$ (\cite{JL70},
+Theorem~4.2(iii)), of conductor exponent $1$.
+
+\emph{At the other finite places,} $\pi_{L,v}$ is unramified. At a split $p$ this means that $\pi'_p$ is unramified. At an
+inert $p\ne2$ and at $61$, $\pi_{L,v}$ is an irreducible unramified principal series $\pi(\alpha,\beta)$. Every
+unramified character of $K_v^\times$ has the form $\alpha'\circ N$ with $\alpha'$ unramified, so $\pi(\alpha,\beta)$ is the
+lifting of $\pi(\alpha',\beta')$ (Langlands, p.~9). By property~c), $\pi'_p=\pi(\mu_1,\mu_2)$ with each $\mu_i$ equal to
+$\alpha'$, resp.\ $\beta'$, up to a character of $\Q_p^\times/N(K_v^\times)$. At an inert $p$ that character is
+unramified, so $\pi'_p$ is unramified. At $61$ it is $1$ or $\chi_{61,61}$. Since $\omega_{\pi'}=1$ is unramified at $61$,
+either both $\mu_i$ are unramified or both are $\chi_{61,61}$ times unramified characters, so $\pi'_{61}$ or
+$\pi'_{61}\otimes\chi_{61}$ is unramified.
+
+\emph{At $\infty$,} $\Pi_{L,\infty}$ is trivial on $\mathbb H^\times$, so $\pi'_\infty$ is the discrete series of weight
+$2$ (\cite{JL70}, \S5, Proposition~5.20, with $\Omega$ trivial).
+
+(vi) \emph{The count.} So $\pi'$ or $\pi'\otimes\chi_{61}$ has conductor $30$, trivial central character and weight $2$,
+and it corresponds to a newform in $S_2(\Gamma_0(30))$ (the dictionary between modular forms of level $N$ and functions
+on $GL_2(\A_\Q)$ in Casselman~\cite{Casselman}, \S3, pp.~308--311, with Theorem~1). By the genus formula (Shimura~\cite{Shimura71}, Propositions~1.40
+and~1.43) and $\dim S_2(\Gamma_0(N))=g(X_0(N))$, the genus of $X_0(30)$ is
+$1+\mu/12-\nu_2/4-\nu_3/3-\nu_\infty/2=1+72/12-0-0-8/2=3$, the genus of $X_0(15)$ is $1$, and $X_0(N)$ has genus $0$ for
+$N\in\{1,2,3,5,6,10\}$ (for $N=15$: $\mu=24$, $\nu_2=\nu_3=0$, $\nu_\infty=4$; for $N=1,2,3,5,6,10$:
+$(\mu,\nu_2,\nu_3,\nu_\infty)=(1,1,1,1)$, $(3,1,0,2)$, $(4,0,1,2)$, $(6,2,0,2)$, $(12,0,0,4)$, $(18,2,0,4)$; checks
+\texttt{G1}--\texttt{G3} of \texttt{replay/\allowbreak replay\_genus\_mass.py}). By Atkin--Lehner~\cite{AL70}, Theorem~5 (p.~151), $S_2(\Gamma_0(30))$ has a basis made of
+newclasses and oldclasses, and the oldclass of the newform $f$ of level $15$ is $\{f(z),f(2z)\}$. So
+$\dim S_2(\Gamma_0(30))^{\mathrm{new}}=1$, spanned by the newform of $30a$. Hence
+$\pi'\in\{\pi_{30a},\pi_{30a}\otimes\chi_{61}\}$, $\pi_L=\BC(\pi_{30a})$, and $\Pi_L=\Pi$.
+\end{proof}
+This route uses the flag dictionary; strong approximation for $B^1$; Jacquet--Langlands~14.4 with the local
+correspondence (\S\S4--5, 15.1); Langlands' properties~B), C), E), the local property~c) and Lemma~7.6; Casselman's local
+newform theorem; Atkin--Lehner's Theorem~5; and the genus count. It uses neither Jacquet--Langlands~16.1 (stated
+in~\cite{JL70} as conjectural) nor multiplicity one nor strong multiplicity one. The measured values $B_7=2$,
+$B_{11}=-22$ enter only through the finite fact $\dim E_0=1$, and $\Swap=-1$ on $L$ through $L\subset S$. The measured sign $\iota=+1$ on $L$ is not used, so Section~\ref{sec:periods} may use $\Pi$ without circularity. The
+fifteen values of Theorem~\ref{thm:A}(5) are then predictions, all confirmed.
+
+\smallskip\noindent\emph{A route not used here.} Theorem~\ref{thm:C} could also be reached by constructing $\Pi$ from
+$\BC(\pi_{30a})$ (Langlands' base change and the direction $GL_2\to B^\times$ of the global Jacquet--Langlands
+correspondence; \cite{JL70}, Theorem~16.1, states this direction as conjectural, so this route would need a citation
+with a complete proof) and then identifying $\Pi^{\tilde U_{\mathrm{flag}}}$ with the line $E_0$ by the eigenvalues of
+$B_7$ and $B_{11}$. The proof above does not use it. \emph{If Proposition~\ref{prop:thirtya} is withheld,} only the finite
+statements remain: $E_0=L$ is a rational line in all $320$ flag functions, with $\iota=+1$ and the fifteen values of
+Theorem~\ref{thm:A}(5) (Theorems~\ref{thm:A} and~\ref{thm:B}), and the name $30a$ is an agreement of these fifteen values
+with those computed from $30a$.
+
+\paragraph{The control line.} The argument of Proposition~\ref{prop:thirtya}, applied to the line $L_c$ of
+Remark~\ref{rem:15a} inside the $\Swap$-odd functions, shows that $L_c$ is the $\Swap$-odd part of
+$\Pi_c^{\tilde U_{\mathrm{flag}}}$ for an automorphic representation $\Pi_c$ that occurs once, with
+$JL(\Pi_c)=\BC(\pi_{15a})$. Three steps change. In (i) one works in the $\Swap$-odd functions, where a second copy of
+$\Pi_c$ would add a second dimension. In (iii) $\Pi_c$ is not one-dimensional because $B_7=-14\ne\pm50=\pm(7^2+1)$, the
+eigenvalues of $B_7$ on characters $\chi\circ\nrd$. In (v) $\pi_{c,2}$ is an unramified principal series, because a
+Steinberg component at $2$ has no vertex-level vectors while $L_c$ is not orthogonal to the vertex differences; so $\pi'$
+has conductor $15$, and in (vi) $\dim S_2(\Gamma_0(15))=g(X_0(15))=1$ ($\mu=24$, $\nu_2=\nu_3=0$, $\nu_\infty=4$), with
+no old forms.

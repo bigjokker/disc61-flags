@@ -1,0 +1,96 @@
+\section{The finite data: flags, operators and the quotient}\label{sec:data}
+
+\subsection{The quadratic space and three genera}\label{sec:space}
+Let $K=\Q(\sqrt{61})$, $\omega=(1+\sqrt{61})/2$, $D=(-2,-5)_\Q$ (ramified at $5$ and $\infty$), $B=D\otimes_\Q K$ with
+$\sigma$ acting on the second factor, $x^*=\sigma(\bar x)$, and
+\[
+V=\{x\in B: x^*=-x\},\qquad q=\nrd|_V,\qquad G=\GSO(V).
+\]
+The prime $61$ is the only prime ramified in $K$; $K$ has class number one and the unit $(39+5\sqrt{61})/2$ of norm $-1$.
+Let $O\subset D$ be the order with basis $(1+j+3k)/2$, $(i+2j+k)/4$, $j$, $3k$ (reduced discriminant $15$),
+$R=O\otimes O_K$ and $L_v=R\cap V$. In the model $V\otimes\Q_2=\mathrm{Herm}_2(K_2)$ with $q=\det$, let $L_e$ and $L_o$
+agree with $L_v$ away from $2$ and be
+\[
+L_{e,2}=\Bigl\{\begin{pmatrix}x&z\\ \bar z& w/2\end{pmatrix}: x,w\in\Z_2,\ z\in\mathfrak o_2\Bigr\}
+\ \text{(form $2q$)},
+\]
+\[
+L_{o,2}=L_{e,2}+\Z_2\begin{pmatrix}0&1/2\\ 1/2&0\end{pmatrix}\ \text{(Gram norm $4q$)}.
+\]
+These generate the \emph{vertex} genus (even, determinant $13{,}725=15^2\cdot 61$), the \emph{edge} genus (even,
+determinant $54{,}900$) and the \emph{odd} genus (odd, determinant $13{,}725$). The vertex and edge genera have $76$ and
+$168$ proper classes. The vertex genus has $60$ classes up to improper isometry: $16$ of them split into two proper classes and $44$
+admit an improper automorphism, so $76=2\cdot16+44$. The package lists one Gram matrix for each of the $60$ classes
+(\texttt{data/ENDPOINTS.json}).
+
+\subsection{Flags, the two involutions and the weights}\label{sec:flags}
+A \emph{flag} is a pair $(M,c)$ with $M$ in the vertex genus and $c$ one of the five isotropic points of $M/2M$;
+equivalently, an edge lattice with a marked end. Proper isometry classes of flags are written $(j,s,r)$: the vertex class
+$j\in\{0,\dots,59\}$, the orientation $s=\pm1$ and a representative $r$ of the mark. There are $320$ proper classes; the
+package numbers them $0,\dots,319$ in the order of \texttt{data/OPS13.json} (key \texttt{ids}). The \emph{first end} of
+the flag $(j,s,r)$ is the proper vertex class $(j,s)$.
+
+$\Swap$ passes to the other end of the edge; it is an involution with $16$ fixed classes and $152$ orbits of size two. The
+orientation involution $\iota$ sends a proper class to the opposite orientation; it fixes $128$ flag classes and the $44$
+proper vertex classes with an improper automorphism, and commutes with $\Swap$. The composite $\Swap\,\iota$ fixes $40$
+flag classes. Functions on flags carry the weights $w(x)=1/|\mathrm{Stab}_{SO}(x)|$, the orbit size of the mark divided by
+$|SO(L_j)|$, and the inner product $\langle f,g\rangle=\sum_x w(x)f(x)g(x)$.
+
+\subsection{The operators}\label{sec:operators}
+An operator is an integer $320\times320$ matrix $M$ acting by $(Mf)(x)=\sum_yM[x,y]f(y)$; $M[x,y]$ is the number of
+lattice correspondences of the given kind from the flag $x$ that land in the class $y$. The package supplies
+$B_7$ and $B_{11}$ (the $7$- and $11$-neighbour operators, row sums $50$ and $122$), $T_{61}$ (row sum $62$), the two
+rulings $T(P),T(P')$ at $p=13,19,41,47$ (row sums $p+1$), and the partial duals $\tau_3,\tau_5$; $\Swap$ and $\iota$ are
+permutation matrices. A ruling at $p$ is labelled as follows. For a maximal isotropic plane $W$ of $L/pL$ with a hyperbolic
+completion $(e_1,e_2,f_1,f_2)$, put $\lambda(W)=\det(e_1,e_2,f_1,f_2)\cdot 15\cdot s\in\{\pm1\}\bmod p$, with $s$ a fixed
+square root of $61$ modulo $p$, computed in the frame of the oriented lattice; $T(P)$ uses the planes with $\lambda=-1$. At
+$13$, $P=(13,\sqrt{61}-3)$ and $s=3$; this label was calibrated against the sub-ideals of norm $P$. At $19$, $41$ and $47$
+the same rule is used with $s=2$, $15$ and $22$; these labels are not calibrated against ideals, and only the sign of
+$\Phi(p)=T(P)-T(P')$ depends on them (Remark~\ref{rem:labels}).
+
+\begin{lemma}[matrix identities on $\Q^{320}$]\label{lem:identities}
+For the thirteen operators $B_7,B_{11},T_{61},\tau_3,\tau_5$, $R_p$ and $\Phi(p)$ ($p=13,19,41,47$), the following hold as
+identities of $320\times320$ matrices: each commutes with $\Swap$; each is self-adjoint for $\langle\ ,\ \rangle$;
+$\iota$ commutes with $B_7,B_{11},T_{61},\tau_3,\tau_5$ and each $R_p$, and anticommutes with each $\Phi(p)$ (equivalently,
+$\iota T(P)\iota=T(P')$); the rulings have row sums $p+1$; and the thirteen operators commute pairwise.
+\end{lemma}
+\begin{proof}
+Exact computation on the supplied matrices (replay \texttt{replay\_intertwiner.py}, checks
+\texttt{all\_ops\_commute\_with\_swap}, \texttt{all\_ops\_weighted\_selfadjoint},
+\texttt{plus\_ops\_commute\_with\_iota\_anti\_ops\_anticommute}, \texttt{row\_sums\_p\_plus\_1\_for\_each\_ruling},
+\texttt{all\_ops\_commute\_pairwise}). \claim{C02}
+\end{proof}
+
+\subsection{The quotient and its dimensions}\label{sec:quotient}
+Let $S\subset\Q^{320}$ be the space of $\Swap$-odd functions and $E\subset S$ the span of the vertex differences
+$f(\text{first end})-f(\text{second end})$, $f$ a function on the $76$ proper vertex classes. Put $N=E^{\perp_w}\cap S$.
+Since every operator of Lemma~\ref{lem:identities} commutes with $\Swap$, maps vertex differences to vertex differences
+and is $w$-self-adjoint, it preserves $S$, $E$ and $N$; and $N\cong S/E$ compatibly with these operators.
+
+\begin{proposition}[the $39/38$ split]\label{prop:dims}
+$\dim S=152$, $\dim E=75$, $\dim N=77$; the $\iota$-eigenspaces have dimensions $(98,54)$ in $S$, $(59,16)$ in $E$ and
+$(39,38)$ in $N$.
+\end{proposition}
+\begin{proof}
+Only the flag table is used: the first end of each flag, $\Swap$ and $\iota$. On $\Q^{320}$, the projector $(1-\Swap)/2$
+has image $S$, so $\dim S=(320-16)/2=152$, and since $\iota$ commutes with $\Swap$,
+\[
+\tr(\iota\mid S)=\tfrac12\bigl(\tr\iota-\tr\Swap\,\iota\bigr)=\tfrac12(128-40)=44 .
+\]
+Join two proper vertex classes when they are the two ends of a flag. The resulting graph on the $76$ proper vertex classes is
+connected (scanning the flags $x<\Swap x$ in increasing order, the first $75$ that join two components form a spanning
+tree), so the vertex-difference map has kernel the constants and $\dim E=75$. It commutes with $\iota$, which fixes $44$
+proper vertex classes, so $\tr(\iota\mid E)=44-1=43$. Hence $\dim N=77$ and $\tr(\iota\mid N)=1$, and the eigenspaces of
+$\iota$ have dimensions $(152\pm44)/2=(98,54)$, $(75\pm43)/2=(59,16)$ and $(77\pm1)/2=(39,38)$. \claim{C03}
+\end{proof}
+
+\begin{remark}[a consequence before any prime is used]
+Every map $N^+\to N^-$ has a nonzero kernel, because $39>38$. The content of Theorem~\ref{thm:A} is that one explicit such
+map has a kernel of dimension exactly one, and what that line is.
+\end{remark}
+
+\paragraph{Integral coordinates.} The $77$ flags $x<\Swap x$ not used in the spanning tree index a basis of $S/E$: the class
+of $e_x-e_{\Swap x}$. Any $h\in S$ becomes zero on the tree edges after subtracting a unique vertex difference (normalized
+to vanish at one vertex), and its coordinates are the remaining values on the $77$ non-tree edges. An operator of
+Lemma~\ref{lem:identities} therefore acts on $S/E$ by an integer $77\times77$ matrix. These coordinates are used in
+the quick check (Section~\ref{sec:repro}); they need neither the weights nor rational arithmetic.

@@ -1,0 +1,131 @@
+{
+ "note": "Inputs of the checks in replay/ and check/. Each file is a byte-identical copy of a computation output of the project, identified by its SHA-256. Some metadata fields inside the files and three file names (FLAGS177, MAPS_R179, ALG179) keep historical internal labels; nothing depends on them (SOURCES.md).",
+ "files": [
+  {
+   "file": "data/ALG179.json",
+   "sha256": "71f8e811f9c0be7284464921bd8e5fe9c6638745b9953e542b12d64be06455fd",
+   "bytes": 56365,
+   "role": "quotient ranks, doubled planes and 109 boolean checks of the old part",
+   "construction": "computation record"
+  },
+  {
+   "file": "data/ENDPOINTS.json",
+   "sha256": "e5e4f547c69ce23ce37e2e382f8fecba8648f9e6b56c0478805f3584228d3f90",
+   "bytes": 12924,
+   "role": "Gram matrices of the 60 conductor-15 vertex classes and their edge endpoints",
+   "construction": "lattice data"
+  },
+  {
+   "file": "data/FLAGS177.json",
+   "sha256": "f338bde3cd56e7700a68490626f1b19e64a8e4289e891af95d1fe7660245f8bc",
+   "bytes": 23290,
+   "role": "the 320 flag classes, Swap, iota, and the archived exceptional vector (116 values, one per Swap orbit)",
+   "construction": "flag classes (used by both implementations)"
+  },
+  {
+   "file": "data/FLAGS5.json",
+   "sha256": "3453873d6f700615c7be91256ccd966e40a869f8b440ec23f450b5239777f7ed",
+   "bytes": 6321,
+   "role": "Gram matrices of the 13 conductor-5 classes, their 46 flags, Swap and iota",
+   "construction": "lattice data"
+  },
+  {
+   "file": "data/FLAG_ALGEBRA.json",
+   "sha256": "4666827535bd927693f5363227d8468e1b163f1e0fffaa208486ffb2e8ef8045",
+   "bytes": 28790,
+   "role": "quotient dimensions, intertwiner ranks, tau controls and the factor table (including the quartic factor)",
+   "construction": "computation record"
+  },
+  {
+   "file": "data/INDEPENDENT47.json",
+   "sha256": "02186822b2650d0f9e95ff4ce647c352f8ab785edaf07da40b1093b8e7d0e21b",
+   "bytes": 213292,
+   "role": "both rulings at 47 by the point/plane algorithm",
+   "construction": "implementation I (algorithm)"
+  },
+  {
+   "file": "data/MAPS_R179.json",
+   "sha256": "8d750baeeb9ca1a4cf8d0ff74b96e02d41ee15b3f477fe39dbd676813832925e",
+   "bytes": 28990,
+   "role": "old-level maps alpha, beta (320 x 46), tau3, tau5, weights, system vectors, controls",
+   "construction": "implementation I"
+  },
+  {
+   "file": "data/OLD_THREE.json",
+   "sha256": "f9760c979f32836f21961581b09b6153455ab2abb4d6cd24aed4fd15355c8484",
+   "bytes": 344,
+   "role": "summary of the second construction of both old-level maps at 3 (from all 40 points and 40 hyperplanes over F_3)",
+   "construction": "implementation II"
+  },
+  {
+   "file": "data/OPS13.json",
+   "sha256": "b7b9b706a21b0b18960c6b5b391bce3510b68c461dc38634b8db44e850f61c2d",
+   "bytes": 802982,
+   "role": "flag ids, Swap, iota, weights, B7, B11, T61, B13 and both labelled rulings at 13",
+   "construction": "implementation I"
+  },
+  {
+   "file": "data/OPS19.json",
+   "sha256": "be809afc1926c81066fe56e6677b9f478ff29763109acea9708205e2e836d664",
+   "bytes": 589962,
+   "role": "both labelled rulings at 19 on the 320 flags",
+   "construction": "implementation I"
+  },
+  {
+   "file": "data/OPS41_LIGHT.json",
+   "sha256": "28c087185c8a0451a5e06b2e61c50b94521ada25fa3bb82878277498154d34af",
+   "bytes": 188106,
+   "role": "both labelled rulings at 41 on the 320 flags",
+   "construction": "implementation I"
+  },
+  {
+   "file": "data/OPS5.json",
+   "sha256": "4403d009dc78cd5e12ee06bd214fcba84589d964e595e4056d54f4a2340942ae",
+   "bytes": 78110,
+   "role": "conductor-5 operators on the 46 flags",
+   "construction": "implementation I"
+  },
+  {
+   "file": "data/PLACE13.json",
+   "sha256": "07701ad51ac0379205e306df4def9683a97de3fa95a83e4298dea913d026238c",
+   "bytes": 163743,
+   "role": "both rulings at 13 on the 320 flags",
+   "construction": "implementation II"
+  },
+  {
+   "file": "data/PLACE19.json",
+   "sha256": "6300c96a9ff646b7b1f9d56e09efa96bbe75dca8f9e0563e2b586befdc3dc6af",
+   "bytes": 234653,
+   "role": "both rulings at 19 (hyperbolic frames)",
+   "construction": "implementation II"
+  },
+  {
+   "file": "data/PLACE3.json",
+   "sha256": "0b75d1f5c1fb7e790ba73a908e4a05519e2b94c979ff39274212f481891ca70b",
+   "bytes": 6479,
+   "role": "partial dual tau3 on the 320 flags",
+   "construction": "implementation II"
+  },
+  {
+   "file": "data/PLACE41.json",
+   "sha256": "c689d6b3f71e3036371749867e01883b9c84f45f4697f88c7190f18a3ae0d34b",
+   "bytes": 492233,
+   "role": "both rulings at 41 (hyperbolic frames)",
+   "construction": "implementation II"
+  },
+  {
+   "file": "data/PLACE47.json",
+   "sha256": "842c0a24a5b2c1e2a41a5da1d0d3fcbb02c1f0658831caf6f75d32aa1d07901e",
+   "bytes": 562294,
+   "role": "both rulings at 47 on the 320 flags",
+   "construction": "implementation II"
+  },
+  {
+   "file": "data/PLACE5.json",
+   "sha256": "3365c29c72818e43e42fdce9bb0858098b9b9ce5de9fddfd63ecade47ed00cea",
+   "bytes": 6524,
+   "role": "partial dual tau5 on the 320 flags",
+   "construction": "implementation II"
+  }
+ ]
+}

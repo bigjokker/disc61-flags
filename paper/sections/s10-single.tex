@@ -1,0 +1,92 @@
+\section{Single-copy factors and square classes}\label{sec:single}
+
+This section proves the square-class statement \claim{C21}.
+
+On $N^-$ the operator $J=B_7+83B_{11}+83^2T_{61}$ has $27$ irreducible factors: $18$ rational and five quadratic factors and
+one quartic factor of multiplicity one, and the three rational factors of multiplicity two of Section~\ref{sec:old}
+($18+10+4+6=38$). By Theorem~\ref{thm:A}, $N^+$ has the same factors and the line $L$. The factors are those listed in
+\texttt{data/FLAG\_ALGEBRA.json}; check \texttt{B1} of \texttt{replay/\allowbreak replay\_old\_single.py} certifies that they are
+monic, integral, distinct and irreducible (a nonsquare discriminant for each quadratic factor, irreducibility modulo $5$
+for the quartic), and check \texttt{B2} that $\dim\ker f_i(J)=\deg f_i\cdot m_i$ on $N^-$ (total $38$) and the same on $N^+$
+together with $L$ (total $39$).
+
+\begin{proposition}[single-copy factors]\label{prop:single}
+Let $W=W^+\oplus W^-$ be a summand on which $J$ has a single irreducible factor in each orientation, so that
+$W^+\cong W^-\cong F$ as $\Q[J]$-modules with $F$ a field (S1). Let $p,q\notin\{3,5\}$ split in $K$. Then:
+\begin{enumerate}
+\item $\Phi(p)^2$ acts on $W$ by a totally nonnegative $c_p\in F$, and $c_p=0$ if and only if $\Phi(p)=0$ on $W$, that is,
+$T(P)=T(P')$ on $W$.
+\item $\Phi(p)\Phi(q)$ acts on $W^+$ by an element $e\in F$, and $c_pc_q=e^2$. Hence the nonzero $c_p$ lie in one class
+$d_W\in F^\times/F^{\times2}$, and the ruling eigenvalues on $W$ lie in $F(\sqrt{d_W})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By (S1) the commutant of $\Q[J]$ on $W^\varepsilon$ is $F$. (1) The block $\Phi(q):W^-\to W^+$ is $F$-linear between
+one-dimensional $F$-spaces, so it is zero or bijective; by self-adjointness (S3) the reverse block is its adjoint, so
+$c_q=0$ exactly when $\Phi(q)|_W=0$. The conjugates of $c_q$ are eigenvalues of the positive semidefinite $\Phi(q)^2$.
+(2) If $c_q\ne0$, the ratio $\Phi(q)^{-1}\Phi(p)$ preserves orientation and commutes with $J$, so it acts on $W^+$ by
+$\rho^+\in F$ and on $W^-$ by $\rho^-\in F$, and $c_p=\rho^+\rho^-c_q$. \emph{Because $\Phi(p)$ and $\Phi(q)$ commute (S2),
+$\rho^+=\rho^-$}; equivalently $e=(\Phi(p)\Phi(q))|_{W^+}\in F$ and $c_pc_q=e^2$. Without this step one only has
+$c_p=\rho^+\rho^-c_q$.
+\end{proof}
+
+\begin{remark}[commutation is a real hypothesis]
+Replace $\Phi(19)$ by $\Phi(19)\circ\iota$, which crosses the labels at $19$ on one orientation only. On the quartic factor
+this operator anticommutes with $\Phi(13)$, its ratio to $\Phi(13)$ is $+\rho$ on one orientation and $-\rho$ on the other,
+and its square is $-c_{19}$, which is totally negative and so not a square in the totally real field $F$. The measured
+operators satisfy the hypothesis: rulings at different primes are correspondences local at different primes and commute
+(the argument of Proposition~\ref{prop:maps}(3)), and the two rulings at one prime commute in the local model
+(Theorem~\ref{thm:equal-squares}); every ruling is self-adjoint, so (S2) and (S3) are consequences of the construction.
+\end{remark}
+
+\subsection{The quartic factor}
+Let $P(t)=t^4-10t^3-44t^2+452t-352$ and $F=\Q[t]/(P)$, with $t$ acting as $B_7$. $P$ is irreducible and totally real, and
+$W^\varepsilon=\ker P(B_7)$ in $N^\varepsilon$ has dimension $4$; a primitive integral vector $v\in W^-$ (32 nonzero entries, all
+$\pm1$) gives $W^-=\bigoplus_{k<4}\Q B_7^kv\cong F$, and $\Phi(13)v$ generates $W^+$. On all of $W$,
+\[
+\Phi(13)^2=c_{13}(B_7),\qquad c_{13}=\tfrac{1}{137}(7172-360t-23t^2+12t^3)=s^2,
+\]
+\[
+s=\tfrac{1}{137}(-814-197t+19t^2+2t^3).
+\]
+The vectors $e_\pm=\Phi(13)v\pm s(B_7)v$ satisfy $\Phi(13)e_\pm=\pm s(B_7)e_\pm$; since $s\ne0$ the commutant of $B_7$ and
+$\Phi(13)$ on $W$ is $F\times F$, and every computed operator acts on $e_\pm$ by an element of $F$. The element $s$ is an
+algebraic integer (characteristic polynomial $x^4-2x^3-116x^2+44x+2904$); the denominators come from the order, since
+$\operatorname{disc}P=2^8\cdot19\cdot137^2\cdot1423$ and $137$ divides the index of $\Z[t]$ in $O_F$. So $d_W=1$ and every
+ruling eigenvalue on the quartic factor lies in $F$. At $19$ and $41$ the ratios $\rho=\Phi(13)^{-1}\Phi(q)$ are the same on
+both orientations, $c_{13}c_{19}=e^2$ with $e=\frac1{137}(-7150+332t+178t^2-\frac{13}{2}t^3)$, and each $c_q$ is an
+algebraic integer.
+
+\subsection{The classes on all factors}
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{3.8cm}>{\raggedright}p{2.6cm}p{7.2cm}}
+\toprule
+Factors & Class $d_W$ & Comment\\
+\midrule
+three doubled rational systems & $1$ & $c_p\in\Z^2$ (Theorem~\ref{thm:equal-squares})\\
+quartic & $1$ & witness $c_{13}=s^2$\\
+five quadratic & $1$ & e.g.\ $B_7^2=132$: $\Phi(13)=0$, $c_{19}=(7+t/2)^2$\\
+$13$ rational & $1$ & \\
+five rational & $17,\ 3,\ 15,\ 3,\ 31$ & triples $(-4,4,10)$, $(-12,16,2)$, $(0,-4,-10)$, $(-4,-16,-10)$, $(-8,-4,-14)$\\
+the line $L$ & --- & $\Phi(p)=0$ at every good split $p$ (Theorem~\ref{thm:A}(4))\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the five rational factors with $d_W\ne1$, each nonzero $c_p$ is a rational nonsquare; it is a square in $\Q(\sqrt{d_W})$, and the two
+ruling eigenvalues are conjugate there and exchanged by $\iota$. For example, on $(-4,4,10)$: $c_{13}=c_{19}=68=4\cdot17$ and
+$c_{41}=272=16\cdot17$. For each quadratic or quartic factor every $c_p$ is a square in $F$. Rational values occur on every one of the five quadratic
+factors at some tested prime, and every nonzero rational one is a rational square: $c_{19}=36$ on the factor with $B_7=8$
+(generated by $B_{11}$); $c_{13}=0$ and $c_{47}=144$ on $B_7^2=132$; $c_{13}=9$ on $B_7^2+6B_7+6$ and on $B_7^2+18B_7+74$;
+$c_{19}=4$ on $B_7^2+10B_7-32$. On the quartic factor no $c_p$ at $13,19,41,47$ is rational. The field norm is a
+rational square (for the quartic, $N(c_{13})=2904^2$); a sentence saying ``$\Phi(p)^2$ is a square'' must name $F$. At the
+held-out prime $47$ every nonzero $c_{47}$ lies in the class predicted from $13$, $19$, $41$: four nonsquare classes
+($17,3,15,3$), fifteen nonzero rational squares (twelve single-copy factors and the three doubled systems) and two zeros, on
+$(2,-14,6)$ and $(-8,-4,-14)$, where $T(P)=T(P')$ at $47$. (Checks \texttt{B3} and \texttt{C0}--\texttt{C2} of \texttt{replay/\allowbreak replay\_old\_single.py}: the classes are fitted at
+$13$, $19$, $41$ and frozen by their SHA-256 before the rulings at $47$ are read; an earlier count of five and sixteen was
+wrong.)
+
+\paragraph{Checks.} \texttt{replay/\allowbreak controls/\allowbreak ctlB.py} (quartic factor, root, ratios) and \texttt{replay/\allowbreak controls/\allowbreak ctlC.py}
+(zero cases and the falsifier), and \texttt{replay/\allowbreak replay\_old\_single.py} (checks \texttt{B1}--\texttt{B5},
+\texttt{C0}--\texttt{C2}: the factor table of \texttt{data/FLAG\_ALGEBRA.json}, the classes, the examples above and the
+held-out prime $47$).

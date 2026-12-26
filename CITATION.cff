@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the paper below when using its results or its verification programs."
+title: "An exceptional line in the Hecke action on lattice flags of discriminant 61"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: "2026-12-26"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "On the 320 proper classes of flags of a genus of positive definite quaternary lattices attached to the real quadratic field of discriminant 61, the functions odd under exchange of the two ends of a flag, modulo those pulled back from the ends, form a 77-dimensional space N that the orientation involution splits as 39 + 38. An exact finite computation shows that the rational map Delta = Phi(13) + 3 Phi(19) + 9 Phi(41), built from differences of ruling operators, carries the 38-dimensional part isomorphically onto the orthogonal complement of a rational line L in the 39-dimensional part, and that L is the joint eigenline B7 = 2, B11 = -22 with orientation +1. Under named imported theorems, L is identified with the base change of the elliptic curve 30a and its sign is predicted by a period argument. The package contains a quick and a full standard-library check and a rebuild of every operator from 73 Gram matrices. The code is under MIT and the paper, guides and original data under CC BY 4.0. The author used AI assistance. There is no independent human referee report."
+keywords:
+  - "quaternary quadratic forms"
+  - "Hecke operators"
+  - "quaternion algebras"
+  - "base change"
+  - "orientation"
+  - "computer-assisted proof"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "bigjokker"
+  title: "An exceptional line in the Hecke action on lattice flags of discriminant 61"
+  year: 2026
+  version: "1.0.0"
+  notes: "Version 1.0.0, 26 December 2026."
