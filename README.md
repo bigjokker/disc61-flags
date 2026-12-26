@@ -1,5 +1,7 @@
 # An exceptional line in the Hecke action on lattice flags of discriminant 61
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25651309.svg)](https://doi.org/10.5281/zenodo.25651309)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 [Read the paper](paper/main.pdf) · [Check the results](VERIFY.md) · [TeX source](paper/main.tex) ·
